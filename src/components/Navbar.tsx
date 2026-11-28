@@ -258,7 +258,7 @@ const Navbar: React.FC<NavbarProps> = ({ variant = "solid" }) => {
               <Phone className="h-4 w-4" strokeWidth={1.75} /> Call
             </a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-outline bg-white py-3">
-              <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp
             </a>
           </div>
           </>,
