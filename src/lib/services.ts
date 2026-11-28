@@ -90,7 +90,15 @@ export const SERVICES: Service[] = [
       "Band leader who coordinates timing with your family",
       "Can be combined with ghodi, baggi, dhol and lights",
     ],
-    occasions: ["Baraat procession", "Groom entry", "Jaimala", "Engagement and roka", "Religious processions"],
+    occasions: [
+      "Baraat procession",
+      "Groom entry",
+      "Jaimala",
+      "Engagement and roka",
+      "Nagar Kirtan, Shobha Yatra & Kalash Yatra",
+      "Ganpati Visarjan, Durga Puja & Ram Barat",
+      "Corporate events, school functions & showroom inaugurations",
+    ],
     images: [
       { src: "/images/shiv-band-luxury-royal-brass-band.jpg", alt: "Shiv Band luxury royal brass band ensemble in ceremonial red and gold uniform" },
       { src: "/images/shiv-band-brass-band-procession.jpg", alt: "Shiv Band brass band playing in a night baraat procession in Delhi" },
@@ -274,7 +282,13 @@ export const SERVICES: Service[] = [
       "Decoration planned around your colour theme",
       "Works for groom's baraat, bride's entry or vidaai",
     ],
-    occasions: ["Groom's baraat", "Bride's entry", "Vidaai", "Religious processions and jhankis"],
+    occasions: [
+      "Groom's baraat",
+      "Bride's entry",
+      "Vidaai",
+      "Shobha Yatra, Nagar Kirtan & religious jhankis",
+      "Dussehra, Ram Barat & temple processions",
+    ],
     images: [{ src: "/images/royal-flower-baggi-chariot.jpg", alt: "Royal flower-decorated wedding baggi chariot by Shiv Band & Light House, Delhi" }],
     faqs: [
       {
@@ -425,7 +439,13 @@ export const SERVICES: Service[] = [
             "Silent trolley generators",
       "Lighting crew who walk with the baraat",
     ],
-    occasions: ["Evening baraat", "Groom entry", "Venue entrance", "Religious processions"],
+    occasions: [
+      "Evening baraat",
+      "Groom entry",
+      "Venue entrance",
+      "Nagar Kirtan, Shobha Yatra & Jagran processions",
+      "Festive & corporate lighting events",
+    ],
     images: [
       { src: "/images/brass-band-chhatri-lights.jpg", alt: "Crystal chhatri lights lighting up a night baraat in Delhi" },
       { src: "/images/groom-ghodi-chhatri-lights.jpg", alt: "Baraat with chhatri lights and light strings around the groom's ghodi" },
@@ -522,7 +542,13 @@ export const SERVICES: Service[] = [
       "For milni, pheras, vidaai, griha pravesh and religious functions",
       "Can be combined with the band and dhol",
     ],
-    occasions: ["Milni", "Pheras", "Vidaai", "Griha pravesh", "Religious functions"],
+    occasions: [
+      "Milni",
+      "Pheras",
+      "Vidaai",
+      "Griha pravesh & Mundan",
+      "Jagran, Mata ki Chowki & religious functions",
+    ],
     images: [
       { src: "/images/shehnai/shehnai-band-baraat.jpg", alt: "Illustration of shehnai players in red and gold Shiv Band uniforms at a night wedding" },
       { src: "/images/shehnai/shehnai-players-wedding.jpg", alt: "Illustration of shehnai players leading a wedding entry under chhatri lights" },
@@ -736,7 +762,13 @@ export const SERVICES: Service[] = [
       "Choreographed beat drops for groom & bride entries",
       "Available standalone or bundled with brass band, baggi & cold pyro",
     ],
-    occasions: ["Groom baraat entry", "Bride entry", "Sangeet & cocktail welcome", "Festive & Ganpati processions"],
+    occasions: [
+      "Groom baraat entry",
+      "Bride entry",
+      "Sangeet & cocktail welcome",
+      "Ganpati Visarjan, Durga Puja & Shobha Yatra",
+      "Corporate launches & cultural processions",
+    ],
     images: [
       { src: "/images/nashik-dhol-tasha-baraat.jpg", alt: "Shiv Band synchronized Nashik dhol and tasha troupe performing at a Delhi wedding baraat" },
     ],

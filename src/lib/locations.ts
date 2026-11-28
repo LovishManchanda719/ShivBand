@@ -665,6 +665,97 @@ export const LOCATIONS: LocationInfo[] = [
       },
     ],
   },
+  {
+    slug: "dwarka",
+    name: "Dwarka & Bijwasan",
+    shortRegion: "South-West Delhi",
+    h1: "Wedding Band, Ghodi, Baggi & Dhol in Dwarka & Bijwasan, Delhi",
+    hindi: "द्वारका और बिजवासन में शादी का बैंड, घोड़ी, बग्गी और ढोल",
+    metaTitle: "Wedding Band in Dwarka & Bijwasan | Kapashera Farmhouses",
+    metaDescription:
+      "Book Shiv Band & Light House for Dwarka Sectors 1–23, Bijwasan & Kapashera farmhouses. Uniformed brass band, flower baggi, ghodi, dhol & cold pyro. Call 98186 26259.",
+    tagline:
+      "Full-scale baraat brass bands, royal flower baggis, DJ on wheels, and cold pyro setups serving Dwarka banquets and NH-8 / Bijwasan luxury farmhouses.",
+    travelTimeFromHQ: "45–60 mins from Krishna Nagar HQ",
+    popularVenues: [
+      "Dwarka Sector 10, 12 & 21 Banquet & Hotel Venues",
+      "Bijwasan & Kapashera NH-8 Luxury Farmhouses",
+      "Dwarka Expressway Wedding Lawns",
+      "Palam & Najafgarh Road Celebration Halls",
+    ],
+    coverageAreas: [
+      "Dwarka Sectors 1–23",
+      "Bijwasan Farmhouses",
+      "Kapashera Border",
+      "Dwarka Expressway",
+      "Palam & Dabri",
+      "Janakpuri South border",
+    ],
+    keywords: [
+      "wedding band Dwarka",
+      "baraat band Dwarka Delhi",
+      "wedding band Bijwasan farmhouses",
+      "ghodi baggi Dwarka",
+      "dhol wale Dwarka",
+      "wedding band Kapashera",
+    ],
+    faqs: [
+      {
+        q: "Do you serve Bijwasan and Kapashera farmhouse weddings near Dwarka?",
+        a: "Yes. Our private transport fleet carries our complete 21 or 31-piece brass band, decorated flower baggi, white ghodi, dhol troupe, and lighting rig directly to Dwarka hotels and Bijwasan/Kapashera farmhouses.",
+      },
+      {
+        q: "Do you charge extra surge rates on auspicious wedding dates in Dwarka?",
+        a: "Never. Shiv Band follows a strict Zero-Surge Pricing policy year-round — your quote depends only on your chosen troop/vehicle setup and venue distance.",
+      },
+    ],
+  },
+  {
+    slug: "central-delhi",
+    name: "Central & Old Delhi",
+    shortRegion: "Central Delhi",
+    h1: "Wedding Band, Ghodi & Shehnai in Central Delhi, Karol Bagh & Old Delhi",
+    hindi: "सेंट्रल दिल्ली, करोल बाग और पुरानी दिल्ली में शादी का बैंड, घोड़ी और शहनाई",
+    metaTitle: "Wedding Band in Central Delhi | Karol Bagh, Patel Nagar & CP",
+    metaDescription:
+      "Heritage wedding brass band for Central & Old Delhi: Karol Bagh, Patel Nagar, Connaught Place, Civil Lines & Chandni Chowk. Est. 1996, Zero-Surge Pricing. Call 98186 26259.",
+    tagline:
+      "Classic ceremonial brass bands, calm trained white ghodis, shehnai vadak, and crystal chhatri lights for heritage Central and Old Delhi baraats since 1996.",
+    travelTimeFromHQ: "20–35 mins from Krishna Nagar HQ",
+    popularVenues: [
+      "Karol Bagh & Rajendra Place Banquet Halls",
+      "Connaught Place & Lutyens Delhi Heritage Hotels",
+      "Old Delhi, Daryaganj & Chandni Chowk Havelis",
+      "Patel Nagar & Pusa Road Community Venues",
+    ],
+    coverageAreas: [
+      "Karol Bagh",
+      "Patel Nagar",
+      "Rajendra Place",
+      "Connaught Place",
+      "Paharganj & Daryaganj",
+      "Old Delhi & Chandni Chowk",
+      "ITO & Pragati Maidan",
+    ],
+    keywords: [
+      "wedding band Central Delhi",
+      "wedding band Karol Bagh",
+      "wedding band Old Delhi",
+      "ghodi baggi Patel Nagar",
+      "dhol wale Karol Bagh",
+      "shehnai players Central Delhi",
+    ],
+    faqs: [
+      {
+        q: "Can Shiv Band navigate narrow heritage streets in Old Delhi and Karol Bagh?",
+        a: "Yes. With nearly 30 years of experience leading Delhi baraats, our handlers and band masters coordinate compact troop formations, calm trained white ghodis, and mobile chhatri lights smoothly through Central and Old Delhi lanes.",
+      },
+      {
+        q: "Is Shiv Band & Light House the same as Shiv Mohan Band in Karol Bagh?",
+        a: "No. Shiv Band & Light House (est. 1996 in Krishna Nagar, owned by Manish Kumar) is completely independent of Shiv Mohan Band. We serve Central Delhi and Karol Bagh directly with zero broker commissions and Zero-Surge Pricing.",
+      },
+    ],
+  },
 ];
 
 export const getLocation = (slug: string) => LOCATIONS.find((l) => l.slug === slug);
