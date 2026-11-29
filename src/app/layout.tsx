@@ -33,7 +33,7 @@ const hindi = Tiro_Devanagari_Hindi({
 
 const DEFAULT_TITLE = "Shiv Band™ | Best Wedding Brass Band in Delhi NCR · Since 1996";
 const DEFAULT_DESC =
-  "Shiv Band & Light House (Krishna Nagar, Delhi): Premier wedding brass band, decorated ghodi, flower baggi rath, Punjabi dhol wale & chhatri lights across Delhi NCR since 1996. Call 98186 26259.";
+  "Shiv Band (Krishna Nagar, Delhi): Wedding brass band, ghodi, flower baggi, dhol wale & chhatri lights across Delhi NCR since 1996. Call 98186 26259.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -13,9 +13,7 @@ export default function Hero() {
       <div className="relative isolate flex h-[calc(100svh-1rem)] min-h-[600px] max-h-[960px] flex-col overflow-hidden rounded-[22px] bg-ink ring-1 ring-gold/60 sm:h-[calc(100svh-1.5rem)] sm:rounded-frame lg:h-[calc(100svh-2rem)]">
         <Image
           src={SITE.heroImage.desktop}
-          alt=""
-          role="presentation"
-          aria-hidden="true"
+          alt="Shiv Band & Light House royal wedding brass band and baraat celebration in Delhi NCR"
           fill
           priority
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1920px"
