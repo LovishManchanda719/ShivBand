@@ -14,7 +14,7 @@ import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
 import { SERVICES, getService } from "@/lib/services";
 import { GUIDES } from "@/lib/guides";
-import { breadcrumbSchema, faqSchema, serviceSchema, videoObjectSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
 import { SITE, telLink, whatsappLink } from "@/lib/site";
 
 type Params = { slug: string };
@@ -65,7 +65,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           serviceSchema(s),
           breadcrumbSchema(crumbs),
           faqSchema([...s.faqs, ...(s.hindiFaqs || [])]),
-          ...(s.videos || []).map(videoObjectSchema),
         ]}
       />
 
