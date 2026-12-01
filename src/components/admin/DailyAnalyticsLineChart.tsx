@@ -120,16 +120,16 @@ function computeNiceMax(rawMax: number): number {
   return step * 4;
 }
 
-export function formatUserInquiryRatio(uniqueUsers: number, totalInquiries: number): string {
-  if (totalInquiries > 0 && uniqueUsers > 0) {
-    const ratio = uniqueUsers / totalInquiries;
-    return `${ratio < 1 ? ratio.toFixed(2) : ratio.toFixed(1)} : 1`;
+export function formatInquiryToUserRatio(totalInquiries: number, uniqueUsers: number): string {
+  if (uniqueUsers > 0) {
+    if (totalInquiries === 0) return "0 : 1";
+    const ratio = totalInquiries / uniqueUsers;
+    if (ratio < 0.01) return `${ratio.toFixed(3)} : 1`;
+    if (ratio < 1) return `${ratio.toFixed(2)} : 1`;
+    return `${ratio.toFixed(1)} : 1`;
   }
-  if (uniqueUsers > 0 && totalInquiries === 0) {
-    return `${uniqueUsers} : 0`;
-  }
-  if (uniqueUsers === 0 && totalInquiries > 0) {
-    return `0 : ${totalInquiries}`;
+  if (totalInquiries > 0) {
+    return `${totalInquiries} : 0`;
   }
   return "0 : 0";
 }
@@ -250,7 +250,7 @@ export default function DailyAnalyticsLineChart({
   const hoveredPoint = hoveredIndex !== null ? data[hoveredIndex] : null;
   const showMarkersOnAllPoints = data.length <= 35;
 
-  const ratioDisplay = formatUserInquiryRatio(summary.uniqueUsers, summary.totalInquiries);
+  const ratioDisplay = formatInquiryToUserRatio(summary.totalInquiries, summary.uniqueUsers);
   const convRatePct =
     summary.uniqueUsers > 0
       ? ((summary.totalInquiries / summary.uniqueUsers) * 100).toFixed(1)
@@ -346,7 +346,7 @@ export default function DailyAnalyticsLineChart({
         </div>
       )}
 
-      {/* Range Summary Strip (Views, Users, Calls, WhatsApp, Unique User : Inquiry Ratio) */}
+      {/* Range Summary Strip (Views, Users, Calls, WhatsApp, Inquiry : User Ratio) */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
         <div
           className={`p-3 rounded-xl border ${
@@ -400,7 +400,7 @@ export default function DailyAnalyticsLineChart({
           }`}
         >
           <div className="text-[10px] font-bold uppercase tracking-wider text-gold flex items-center gap-1">
-            <Percent className="w-3 h-3" /> User : Inquiry Ratio
+            <Percent className="w-3 h-3" /> Inquiry : User Ratio
           </div>
           <div className="text-xl font-black mt-0.5 flex items-baseline gap-2">
             <span>{ratioDisplay}</span>
@@ -682,11 +682,11 @@ export default function DailyAnalyticsLineChart({
                   </div>
                 ))}
                 <div className="pt-1.5 mt-1.5 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between gap-4 text-[11px]">
-                  <span className="text-gold font-semibold">User : Inquiry</span>
+                  <span className="text-gold font-semibold">Inquiry : User</span>
                   <span className="font-black">
-                    {formatUserInquiryRatio(
-                      hoveredPoint.uniqueVisitors,
-                      hoveredPoint.inquiries
+                    {formatInquiryToUserRatio(
+                      hoveredPoint.inquiries,
+                      hoveredPoint.uniqueVisitors
                     )}
                   </span>
                 </div>

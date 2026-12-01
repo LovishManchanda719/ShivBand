@@ -15,7 +15,7 @@ import DailyAnalyticsLineChart, {
   DailyLinePoint,
   LineChartRange,
   RangeRatioSummary,
-  formatUserInquiryRatio,
+  formatInquiryToUserRatio,
 } from "@/components/admin/DailyAnalyticsLineChart";
 import { toast } from "@/components/ui/sonner";
 import {
@@ -2046,10 +2046,10 @@ export default function AdminDashboardPage() {
               >
                 <div className="flex items-center justify-between text-gold mb-2">
                   <Percent className="w-5 h-5" />
-                  <span className="text-[10px] font-bold uppercase">User : Inquiry</span>
+                  <span className="text-[10px] font-bold uppercase">Inquiry : User</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-black">
-                  {formatUserInquiryRatio(stats.uniqueVisitors, stats.totalInquiries)}
+                  {formatInquiryToUserRatio(stats.totalInquiries, stats.uniqueVisitors)}
                 </div>
                 <div className="text-[11px] text-gray-400 mt-1">
                   {stats.uniqueVisitors > 0
