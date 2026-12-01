@@ -252,6 +252,65 @@ export const GUIDES: Guide[] = [
     ],
     related: ["baraat-package", "wedding-band", "ghodi-for-wedding", "flower-baggi-rath", "dhol-wale"],
   },
+  {
+    slug: "best-wedding-bands-in-delhi",
+    title: "Best Wedding Bands in Delhi NCR: Hub Guide, Troop Sizes & How to Compare",
+    description:
+      "Looking for the best wedding band in Delhi NCR? Compare Delhi's major band hubs, troop sizes (11 to 31+ pieces), Zero-Surge pricing vs middlemen, and what separates a top baraat band.",
+    published: "2026-12-01",
+    updated: "2026-12-01",
+    readMinutes: 6,
+    image: {
+      src: "/images/shiv-band-brass-band-procession.jpg",
+      alt: "Best wedding band in Delhi — Shiv Band & Light House uniformed brass band procession at night",
+    },
+    intro:
+      "Searching for the best wedding band in Delhi NCR can feel overwhelming because hundreds of listings, aggregators, and local shops all promise the same thing. In reality, the quality of your baraat depends on four concrete factors: whether the crew is in-house or outsourced, how pricing behaves on auspicious Saya dates, whether transport and lighting are self-contained, and how close the hub is to your venue.",
+    keyTakeaways: [
+      "Direct family-run band houses outperform middleman aggregators on punctuality, uniform quality, and Zero-Surge pricing.",
+      "Match troop size to your venue: 11–15 pieces for colony streets, 21 pieces for banquet halls, and 31+ pieces for Chhatarpur, GT Karnal Road, or Gurugram farmhouses.",
+      "Always verify that brass band, ghodi, phool wali baggi, Punjabi/Nashik dhol, and silent generator lights arrive under one coordinator.",
+      "Book directly with an established local hub like Shiv Band & Light House (Krishna Nagar, East Delhi, est. 1996) to avoid broker markups.",
+    ],
+    sections: [
+      {
+        heading: "1. Understanding Delhi NCR's major wedding band hubs",
+        paragraphs: [
+          "Historically, Delhi's established wedding band houses developed around three main corridors — East Delhi (Krishna Nagar & Laxmi Nagar), Central Delhi (Karol Bagh), and West Delhi (Tagore Garden / Rajouri Garden). Choosing a hub close to your wedding belt reduces highway transit delays and keeps deployment costs fair.",
+        ],
+        list: [
+          "East Delhi, Noida & Ghaziabad Hub (Krishna Nagar): Best positioned for Karkardooma, Preet Vihar, Mayur Vihar, Indirapuram, Vaishali, and Noida venues with rapid dispatch and zero cross-city bottlenecks.",
+          "Central & North Delhi Weddings: Ideal for Karol Bagh, Patel Nagar, Civil Lines, Model Town, and GT Karnal Road resorts when handled by a fleet-equipped Delhi band.",
+          "South Delhi, Dwarka & Gurugram Farmhouses: Wide farmhouse driveways require larger 21 to 31+ piece brass formations, 2-horse or 4-horse flower baggis, and dedicated animal/equipment transport vehicles.",
+        ],
+      },
+      {
+        heading: "2. Direct band house vs. aggregator / broker agencies",
+        paragraphs: [
+          "Many top search results for 'best wedding band in Delhi' are online directories or commission brokers who do not own a single trumpet, ghodi, or baggi. They take your booking, add a 30%–50% margin, and pass the job to whichever freelance crew is free that evening.",
+          "With a direct, family-run house like Shiv Band & Light House (personally managed by owner Manish Kumar since 1996), your musicians, calm trained white ghodis, flower baggis, Punjabi & Nashik dholis, DJ on wheels, cold pyro, and crystal chhatri lights all belong to one team.",
+        ],
+      },
+      {
+        heading: "3. What separates a top wedding band in Delhi NCR",
+        list: [
+          "Zero-Surge Pricing Guarantee: No sudden 30%–50% price hikes just because your wedding falls on a peak Saya muhurat date.",
+          "Clean Ceremonial Uniforms & Matching Safas: Every musician arrives in pressed, coordinated royal attire rather than mismatched jackets.",
+          "Silent Trolley Generators: Essential so chhatri and jhumar lights glow brightly without drowning out the brass trumpets and dhol.",
+          "Delhi 10:00 PM Noise Compliance: Experienced band masters plan route timing backward from your venue gate so your baraat finishes smoothly before the 10 PM cutoff.",
+        ],
+      },
+      {
+        heading: "4. Choosing the right troop size for your baraat",
+        list: [
+          "11–15 Piece Brass Band: Ideal for intimate home ghudchadi and residential colony processions.",
+          "21 Piece Grand Brass Band: The sweet spot for banquet halls across East Delhi, Rohini, West Delhi, Indirapuram, and Noida.",
+          "31+ Piece Royal Maharaja Band: Built for grand farmhouse entries in Chhatarpur, GT Karnal Road, Bijwasan, and Gurugram, paired with 4-horse rath or vintage car, cold pyro, and crystal chhatar lights.",
+        ],
+      },
+    ],
+    related: ["wedding-band", "baraat-package", "ghodi-for-wedding", "flower-baggi-rath", "dhol-wale"],
+  },
 ];
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);
