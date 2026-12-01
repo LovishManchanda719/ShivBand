@@ -31,7 +31,7 @@ const hindi = Tiro_Devanagari_Hindi({
   display: "swap",
 });
 
-const DEFAULT_TITLE = "Shiv Band™ | Best Wedding Brass Band in Delhi NCR · Since 1996";
+const DEFAULT_TITLE = "Shiv Band™ | Best Wedding Band in Delhi & NCR · Since 1996";
 const DEFAULT_DESC =
   "Shiv Band (Krishna Nagar, Delhi): Wedding brass band, ghodi, flower baggi, dhol wale & chhatri lights across Delhi NCR since 1996. Call 98186 26259.";
 
