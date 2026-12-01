@@ -11,6 +11,12 @@ import { ADMIN_EMAIL, isExcludedVisitorId } from "@/lib/analytics";
 import { canonicalPhotoUrl } from "@/lib/photos";
 import { SERVICES } from "@/lib/services";
 import NotifyBingButton from "@/components/admin/NotifyBingButton";
+import DailyAnalyticsLineChart, {
+  DailyLinePoint,
+  LineChartRange,
+  RangeRatioSummary,
+  formatUserInquiryRatio,
+} from "@/components/admin/DailyAnalyticsLineChart";
 import { toast } from "@/components/ui/sonner";
 import {
   collection,
@@ -57,6 +63,7 @@ import {
   Activity,
   CalendarDays,
   ExternalLink,
+  Percent,
 } from "lucide-react";
 
 interface AnalyticsRecord {
@@ -248,6 +255,15 @@ const formatDateToIST = (date: Date): string => {
   }
 };
 
+const parseYYYYMMDDToUTC = (dateStr: string): Date | null => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return Number.isNaN(dt.getTime()) ? null : dt;
+};
+
+const formatUTCToYYYYMMDD = (d: Date): string => d.toISOString().split("T")[0];
+
 const GoogleSearchConsoleIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
     <path
@@ -297,6 +313,7 @@ export default function AdminDashboardPage() {
   const [showDetailedDailyTable, setShowDetailedDailyTable] = useState<boolean>(false);
   const [dailyChartWindow, setDailyChartWindow] = useState<7 | 14 | 30>(14);
   const [dailyChartMetric, setDailyChartMetric] = useState<"users" | "views">("users");
+  const [lineChartRange, setLineChartRange] = useState<LineChartRange>("28d");
   const [tableGroupingMode, setTableGroupingMode] = useState<"session" | "raw">("session");
 
   // Photo Manager State
@@ -343,11 +360,13 @@ export default function AdminDashboardPage() {
     if (!isAdmin) return;
     setIsLoadingData(true);
     try {
-      // 1. Fetch Analytics Logs (up to fetchLimit events)
+      // 1. Fetch Analytics Logs (up to fetchLimit events, or all if fetchLimit === 0)
       try {
-        const analyticsSnap = await getDocs(
-          query(collection(db, "siteAnalytics"), orderBy("visitedAtISO", "desc"), limit(fetchLimit))
-        );
+        const analyticsQuery =
+          fetchLimit > 0
+            ? query(collection(db, "siteAnalytics"), orderBy("visitedAtISO", "desc"), limit(fetchLimit))
+            : query(collection(db, "siteAnalytics"), orderBy("visitedAtISO", "desc"));
+        const analyticsSnap = await getDocs(analyticsQuery);
         const logs = analyticsSnap.docs.map((d) => ({
           id: d.id,
           ...d.data(),
@@ -639,6 +658,141 @@ export default function AdminDashboardPage() {
     return result;
   }, [dailyStats, dailyChartWindow]);
 
+  const isFetchTruncated = fetchLimit > 0 && analyticsLogs.length >= fetchLimit;
+
+  const handleLineChartRangeChange = (nextRange: LineChartRange) => {
+    setLineChartRange(nextRange);
+    if (
+      (nextRange === "3m" || nextRange === "1y" || nextRange === "all") &&
+      isFetchTruncated
+    ) {
+      setFetchLimit(0);
+    }
+  };
+
+  // Continuous everyday series & summary for the multi-metric Line Graph
+  const { lineChartData, lineChartSummary } = useMemo(() => {
+    const todayIST = getTodayISTString();
+    const todayUTC = parseYYYYMMDDToUTC(todayIST) || new Date();
+
+    const statsMap = new Map<string, (typeof dailyStats)[0]>();
+    dailyStats.forEach((d) => statsMap.set(d.date, d));
+
+    const startUTC = new Date(todayUTC.getTime());
+    if (lineChartRange === "7d") {
+      startUTC.setUTCDate(startUTC.getUTCDate() - 6);
+    } else if (lineChartRange === "28d") {
+      startUTC.setUTCDate(startUTC.getUTCDate() - 27);
+    } else if (lineChartRange === "3m") {
+      startUTC.setUTCMonth(startUTC.getUTCMonth() - 3);
+    } else if (lineChartRange === "1y") {
+      startUTC.setUTCFullYear(startUTC.getUTCFullYear() - 1);
+    } else {
+      // "all" — earliest valid date recorded in analytics
+      const validDates = dailyStats
+        .map((d) => d.date)
+        .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= "2020-01-01")
+        .sort();
+      if (validDates.length > 0) {
+        const earliest = parseYYYYMMDDToUTC(validDates[0]);
+        if (earliest && earliest <= todayUTC) {
+          startUTC.setTime(earliest.getTime());
+        } else {
+          startUTC.setUTCDate(startUTC.getUTCDate() - 27);
+        }
+      } else {
+        startUTC.setUTCDate(startUTC.getUTCDate() - 27);
+      }
+    }
+
+    const startDateKey = formatUTCToYYYYMMDD(startUTC);
+    const points: DailyLinePoint[] = [];
+    const cursor = new Date(startUTC.getTime());
+    let guard = 0;
+
+    while (cursor <= todayUTC && guard < 3660) {
+      guard += 1;
+      const dateKey = formatUTCToYYYYMMDD(cursor);
+      const existing = statsMap.get(dateKey);
+      const isToday = dateKey === todayIST;
+
+      const displayDate = cursor.toLocaleDateString("en-IN", {
+        timeZone: "UTC",
+        day: "numeric",
+        month: "short",
+      });
+      const shortDay = cursor.toLocaleDateString("en-IN", {
+        timeZone: "UTC",
+        weekday: "short",
+      });
+      const fullDisplayDate = cursor.toLocaleDateString("en-IN", {
+        timeZone: "UTC",
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+
+      points.push({
+        date: dateKey,
+        displayDate,
+        shortDay,
+        fullDisplayDate,
+        isToday,
+        pageViews: existing?.pageViews || 0,
+        uniqueVisitors: existing?.uniqueVisitors || 0,
+        callClicks: existing?.callClicks || 0,
+        whatsappClicks: existing?.whatsappClicks || 0,
+        bookingClicks: existing ? existing.inquiries - existing.callClicks - existing.whatsappClicks : 0,
+        inquiries: existing?.inquiries || 0,
+      });
+
+      cursor.setUTCDate(cursor.getUTCDate() + 1);
+    }
+
+    // Compute deduplicated range summary directly from logs within [startDateKey, todayIST]
+    const rangeLogs = effectiveBaseLogs.filter((l) => {
+      const d = getISTDateString(l.visitedAtISO) || l.dateString || "";
+      return /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= startDateKey && d <= todayIST;
+    });
+
+    const uniqueUserSet = new Set<string>();
+    const uniqueInquiringSet = new Set<string>();
+    let totalViews = 0;
+    let totalCalls = 0;
+    let totalWhatsapp = 0;
+    let totalBookings = 0;
+
+    rangeLogs.forEach((l) => {
+      const vid =
+        l.visitorId || (l.userId && l.userId !== "guest" ? l.userId : null) || l.sessionId || l.ip;
+      if (vid) uniqueUserSet.add(vid);
+      if (l.eventName === "page_view") {
+        totalViews += 1;
+      } else if (l.eventName === "phone_call_click") {
+        totalCalls += 1;
+        if (vid) uniqueInquiringSet.add(vid);
+      } else if (l.eventName === "whatsapp_inquiry_click") {
+        totalWhatsapp += 1;
+        if (vid) uniqueInquiringSet.add(vid);
+      } else if (l.eventName === "booking_submitted") {
+        totalBookings += 1;
+        if (vid) uniqueInquiringSet.add(vid);
+      }
+    });
+
+    const summary: RangeRatioSummary = {
+      uniqueUsers: uniqueUserSet.size,
+      totalInquiries: totalCalls + totalWhatsapp + totalBookings,
+      uniqueInquiringUsers: uniqueInquiringSet.size,
+      totalViews,
+      totalCalls,
+      totalWhatsapp,
+    };
+
+    return { lineChartData: points, lineChartSummary: summary };
+  }, [dailyStats, effectiveBaseLogs, lineChartRange]);
+
   const maxDailyMetric = useMemo(() => {
     const vals = chartDays.map((d) =>
       dailyChartMetric === "users" ? d.uniqueVisitors : d.pageViews
@@ -786,6 +940,17 @@ export default function AdminDashboardPage() {
     const whatsappClicks = targetLogs.filter(
       (l) => l.eventName === "whatsapp_inquiry_click"
     ).length;
+    const bookingClicks = targetLogs.filter((l) => l.eventName === "booking_submitted").length;
+    const inquiryLogs = targetLogs.filter(
+      (l) =>
+        l.eventName === "phone_call_click" ||
+        l.eventName === "whatsapp_inquiry_click" ||
+        l.eventName === "booking_submitted"
+    );
+    const totalInquiries = inquiryLogs.length;
+    const uniqueInquiringUsers = new Set(
+      inquiryLogs.map((l) => l.visitorId).filter(Boolean)
+    ).size;
     const engagedSessions = targetLogs.filter(
       (l) => l.eventName === "engaged_30s" || l.eventName === "scroll_75_percent"
     ).length;
@@ -854,6 +1019,9 @@ export default function AdminDashboardPage() {
       returningVisitors: returningVisitors.size,
       callClicks,
       whatsappClicks,
+      bookingClicks,
+      totalInquiries,
+      uniqueInquiringUsers,
       engagedSessions,
       topCities: sortEntries(cityCounts),
       topSources: sortEntries(sourceCounts),
@@ -1650,6 +1818,9 @@ export default function AdminDashboardPage() {
                     <option value={300}>300 events</option>
                     <option value={500}>500 events</option>
                     <option value={1000}>1000 events</option>
+                    <option value={2500}>2500 events</option>
+                    <option value={5000}>5000 events</option>
+                    <option value={0}>All events</option>
                   </select>
                 </div>
               </div>
@@ -1789,7 +1960,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* 3. KPI Summary Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
               <div
                 className={`p-4 rounded-2xl border ${
                   isDarkMode
@@ -1869,6 +2040,28 @@ export default function AdminDashboardPage() {
               <div
                 className={`p-4 rounded-2xl border ${
                   isDarkMode
+                    ? "bg-gradient-to-br from-maroon/20 to-gray-900 border-maroon/40"
+                    : "bg-gradient-to-br from-maroon/5 to-white border-maroon/25"
+                }`}
+              >
+                <div className="flex items-center justify-between text-gold mb-2">
+                  <Percent className="w-5 h-5" />
+                  <span className="text-[10px] font-bold uppercase">User : Inquiry</span>
+                </div>
+                <div className="text-2xl sm:text-3xl font-black">
+                  {formatUserInquiryRatio(stats.uniqueVisitors, stats.totalInquiries)}
+                </div>
+                <div className="text-[11px] text-gray-400 mt-1">
+                  {stats.uniqueVisitors > 0
+                    ? `${((stats.totalInquiries / stats.uniqueVisitors) * 100).toFixed(1)}% conv.`
+                    : "0.0% conv."}{" "}
+                  • {stats.totalInquiries} {stats.totalInquiries === 1 ? "inquiry" : "inquiries"}
+                </div>
+              </div>
+
+              <div
+                className={`p-4 rounded-2xl border ${
+                  isDarkMode
                     ? "bg-gray-900 border-gray-800"
                     : "bg-white border-gray-200"
                 }`}
@@ -1904,6 +2097,20 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
             </div>
+
+            {/* 3.5. DAILY MULTI-METRIC LINE GRAPH (Views, Users, Calls, WhatsApp) */}
+            <DailyAnalyticsLineChart
+              range={lineChartRange}
+              onRangeChange={handleLineChartRangeChange}
+              data={lineChartData}
+              summary={lineChartSummary}
+              isDarkMode={isDarkMode}
+              selectedSpecificDate={selectedSpecificDate}
+              onSelectDate={setSelectedSpecificDate}
+              isTruncated={isFetchTruncated}
+              onLoadAllEvents={() => setFetchLimit(0)}
+              isLoading={isLoadingData}
+            />
 
             {/* 4. WEBSITE TRAFFIC & DAILY VIEWS TREND */}
             <div
