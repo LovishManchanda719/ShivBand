@@ -937,6 +937,118 @@ export const SERVICES: Service[] = [
       },
     ],
   },
+  {
+    slug: "nagar-kirtan-shobha-yatra",
+    icon: "crown",
+    name: "Nagar Kirtan & Yatra",
+    hindi: "नगर कीर्तन, शोभा यात्रा, गणपति और धार्मिक जुलूस बैंड — दिल्ली",
+    h1: "Band, Rath, Dhol & Lights for Nagar Kirtan & Shobha Yatra in Delhi",
+    tagline: "Uniformed brass band, rath chariot, Nashik dhol and chhatri lights for religious processions.",
+    metaTitle: "Nagar Kirtan & Shobha Yatra Band, Rath & Dhol in Delhi",
+    metaDescription:
+      "Book uniformed brass band, decorated rath, Nashik dhol, Punjabi dhol and chhatri lights for Nagar Kirtan, Shobha Yatra, Kalash Yatra, Ganpati Visarjan & Ram Barat in Delhi NCR. Call 98186 26259.",
+    keywords: [
+      "Nagar Kirtan band Delhi",
+      "Shobha Yatra band Delhi",
+      "Kalash Yatra band booking",
+      "Ganpati Visarjan Nashik dhol Delhi",
+      "Durga Puja dhol booking Delhi",
+      "Ram Barat band and rath Delhi",
+      "religious procession band Krishna Nagar",
+      "Shiv Band Nagar Kirtan",
+    ],
+    intro: [
+      "Beyond weddings, Shiv Band & Light House has served gurudwaras, mandir committees, RWA organizers, and community trusts across Delhi NCR since 1996 for Nagar Kirtan, Shobha Yatra, Kalash Yatra, Ram Barat, Ganpati Visarjan, and Durga Puja processions.",
+      "Our uniformed brass band performs devotional and traditional ceremonial tunes with disciplined march formation, paired with decorated raths, jhanki carriages, synchronized Nashik dhol and tasha crews, and crystal chhatri road lighting.",
+    ],
+    includes: [
+      "Uniformed brass band playing devotional & ceremonial tunes (11 to 31+ pieces)",
+      "Decorated flower rath, baggi, and jhanki chariot options",
+      "Synchronized Nashik dhol, Punjabi dhol & tasha troupes",
+      "Crystal chhatri lights and silent mobile generator backup",
+      "Direct coordination with committee organizers and route timings",
+    ],
+    occasions: [
+      "Nagar Kirtan & Gurpurab processions",
+      "Shobha Yatra & Kalash Yatra",
+      "Ganpati Visarjan & Durga Puja",
+      "Ram Barat, Dussehra & temple mahotsavs",
+    ],
+    images: [
+      { src: "/images/shiv-band-krishna-nagar-uniforms.jpg", alt: "Shiv Band uniformed musicians for Nagar Kirtan and Shobha Yatra processions in Delhi" },
+      { src: "/images/royal-flower-baggi-chariot.jpg", alt: "Decorated rath and flower baggi for Shobha Yatra and religious processions in Delhi" },
+    ],
+    faqs: [
+      {
+        q: "Can we book only Nashik dhol or only the brass band for Ganpati Visarjan or Shobha Yatra?",
+        a: "Yes. Mandir committees and housing societies can book only Nashik dhol, only the uniformed brass band, only a decorated rath, or a combined procession package.",
+      },
+      {
+        q: "Do you serve Nagar Kirtan and Shobha Yatra routes across East Delhi and NCR?",
+        a: "Yes. Based in Krishna Nagar, we regularly serve East Delhi, Shahdara, Preet Vihar, Laxmi Nagar, Rohini, Noida, Ghaziabad, Gurugram, and Faridabad.",
+      },
+      {
+        q: "Do you offer fair committee rates for religious and community processions?",
+        a: "Yes. We provide transparent Zero-Surge family and committee rates based strictly on troop size, hours, and route distance.",
+      },
+    ],
+  },
+  {
+    slug: "corporate-inauguration-events",
+    icon: "music",
+    name: "Corporate & Openings",
+    hindi: "शोरूम ओपनिंग, कॉर्पोरेट इवेंट, मुंडन और जागरण के लिए बैंड व ढोल",
+    h1: "Band, Dhol & Shehnai for Corporate Events, Openings & Family Functions in Delhi",
+    tagline: "Showroom inaugurations, corporate launches, school annual days, Mundan & Jagran setups.",
+    metaTitle: "Band & Dhol for Showroom Openings, Corporate & Mundan in Delhi",
+    metaDescription:
+      "Book uniformed brass band, bagpiper band, Punjabi dhol wale and live shehnai for showroom inaugurations, corporate events, school functions, Mundan, Griha Pravesh & Jagran in Delhi NCR. Call 98186 26259.",
+    keywords: [
+      "band for showroom opening Delhi",
+      "dhol wale for shop inauguration",
+      "corporate event brass band Delhi",
+      "bagpiper band for corporate event",
+      "dhol wale for Mundan ceremony",
+      "shehnai for Griha Pravesh Delhi",
+      "Jagran and Mata ki Chowki band",
+      "school annual day brass band Delhi",
+    ],
+    intro: [
+      "Whether you are launching a new showroom, hosting a corporate milestone, welcoming guests at a school annual day, or celebrating a family Mundan, Griha Pravesh, or Mata ki Chowki, live ceremonial music creates immediate energy and footfall.",
+      "Shiv Band & Light House provides compact and full-scale uniformed brass bands, Scottish-style bagpiper bands, high-energy Punjabi dhol players, and auspicious live shehnai artists year-round — including off-season summer and monsoon dates.",
+    ],
+    includes: [
+      "Uniformed brass band or ceremonial bagpiper band for grand welcomes",
+      "High-energy Punjabi dhol players for showroom openings & store launches",
+      "Live auspicious shehnai for Griha Pravesh, pooja & Jagran entrances",
+      "Cold pyro, colour smoke guns & crystal lighting for evening launches",
+      "Flexible 1-hour to full-day bookings across Delhi NCR",
+    ],
+    occasions: [
+      "Showroom & shop inaugurations",
+      "Corporate events & brand launches",
+      "School & college annual functions",
+      "Mundan, Griha Pravesh, Jagran & Mata ki Chowki",
+    ],
+    images: [
+      { src: "/images/shiv-band-gold-sherwani-uniform.jpg", alt: "Shiv Band ceremonial uniform for corporate welcomes, inaugurations and family functions in Delhi" },
+      { src: "/images/bagpiper/bagpiper-band-wedding.jpg", alt: "Shiv Band bagpiper ensemble for corporate events and grand welcomes in Delhi NCR" },
+    ],
+    faqs: [
+      {
+        q: "Can we book 2 Punjabi dhol players or a small band for a 1–2 hour shop opening?",
+        a: "Yes. We offer compact, flexible bookings (such as 2 Punjabi dholis, a 5–7 piece welcome band, or a bagpiper unit) tailored for showroom inaugurations and corporate welcomes.",
+      },
+      {
+        q: "Are you available during off-season months (June to October)?",
+        a: "Yes. Shiv Band & Light House operates 365 days a year (10 AM – 9 PM booking desk) for off-season inaugurations, corporate events, Mundan, Griha Pravesh, and festive functions.",
+      },
+      {
+        q: "How do we get a quick quote for an event in Delhi NCR?",
+        a: "Call or WhatsApp owner Manish Kumar directly on 98186 26259 with your date, venue location, and duration for an immediate custom quote.",
+      },
+    ],
+  },
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);
