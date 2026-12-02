@@ -37,11 +37,21 @@ export interface RangeRatioSummary {
   totalWhatsapp: number;
 }
 
+export interface RangeUserAverage {
+  range: LineChartRange;
+  label: string;
+  avgUsersPerDay: number;
+  days: number;
+  totalDailyUsers: number;
+  isPotentiallyTruncated?: boolean;
+}
+
 interface DailyAnalyticsLineChartProps {
   range: LineChartRange;
   onRangeChange: (range: LineChartRange) => void;
   data: DailyLinePoint[];
   summary: RangeRatioSummary;
+  rangeUserAverages?: RangeUserAverage[];
   isDarkMode: boolean;
   selectedSpecificDate: string | null;
   onSelectDate: (date: string | null) => void;
@@ -120,6 +130,12 @@ function computeNiceMax(rawMax: number): number {
   return step * 4;
 }
 
+export function formatAvgUsersPerDay(avg: number): string {
+  if (!Number.isFinite(avg) || avg <= 0) return "0.0";
+  if (avg < 0.1) return avg.toFixed(2);
+  return avg.toFixed(1);
+}
+
 export function formatInquiryToUserRatio(totalInquiries: number, uniqueUsers: number): string {
   if (uniqueUsers > 0) {
     if (totalInquiries === 0) return "0 : 1";
@@ -139,6 +155,7 @@ export default function DailyAnalyticsLineChart({
   onRangeChange,
   data,
   summary,
+  rangeUserAverages,
   isDarkMode,
   selectedSpecificDate,
   onSelectDate,
@@ -255,6 +272,10 @@ export default function DailyAnalyticsLineChart({
     summary.uniqueUsers > 0
       ? ((summary.totalInquiries / summary.uniqueUsers) * 100).toFixed(1)
       : "0.0";
+  const activeRangeAvgUsers =
+    data.length > 0
+      ? data.reduce((sum, d) => sum + d.uniqueVisitors, 0) / data.length
+      : 0;
 
   return (
     <div
@@ -346,8 +367,8 @@ export default function DailyAnalyticsLineChart({
         </div>
       )}
 
-      {/* Range Summary Strip (Views, Users, Calls, WhatsApp, Inquiry : User Ratio) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
+      {/* Range Summary Strip (Views, Users, Avg Users / Day, Calls, WhatsApp, Inquiry : User Ratio) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
         <div
           className={`p-3 rounded-xl border ${
             isDarkMode ? "bg-gray-800/50 border-gray-800" : "bg-gray-50 border-gray-200"
@@ -375,6 +396,22 @@ export default function DailyAnalyticsLineChart({
             isDarkMode ? "bg-gray-800/50 border-gray-800" : "bg-gray-50 border-gray-200"
           }`}
         >
+          <div className="text-[10px] font-bold uppercase tracking-wider text-gold flex items-center gap-1">
+            <Users className="w-3 h-3" /> Avg Users / Day
+          </div>
+          <div className="text-xl font-black mt-0.5 flex items-baseline gap-1.5">
+            <span>{formatAvgUsersPerDay(activeRangeAvgUsers)}</span>
+            <span className="text-[10px] font-semibold text-gray-400">
+              / {data.length}d
+            </span>
+          </div>
+        </div>
+
+        <div
+          className={`p-3 rounded-xl border ${
+            isDarkMode ? "bg-gray-800/50 border-gray-800" : "bg-gray-50 border-gray-200"
+          }`}
+        >
           <div className="text-[10px] font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1">
             <PhoneCall className="w-3 h-3" /> Calls
           </div>
@@ -393,7 +430,7 @@ export default function DailyAnalyticsLineChart({
         </div>
 
         <div
-          className={`p-3 rounded-xl border col-span-2 sm:col-span-1 ${
+          className={`p-3 rounded-xl border ${
             isDarkMode
               ? "bg-maroon/15 border-maroon/40"
               : "bg-maroon/5 border-maroon/20"
@@ -408,6 +445,72 @@ export default function DailyAnalyticsLineChart({
           </div>
         </div>
       </div>
+
+      {/* Average Users Per Day Across All 5 Timeframes */}
+      {rangeUserAverages && rangeUserAverages.length > 0 && (
+        <div
+          className={`mb-5 p-3.5 rounded-xl border ${
+            isDarkMode ? "bg-gray-800/30 border-gray-800" : "bg-gray-50/70 border-gray-200"
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-rose-500" />
+              <span>Average Users Per Day</span>
+            </div>
+            <span className="text-[11px] text-gray-400">
+              Daily unique visitors averaged over each period • Click to view graph
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            {rangeUserAverages.map((item) => {
+              const isActive = range === item.range;
+              return (
+                <button
+                  key={item.range}
+                  type="button"
+                  onClick={() => onRangeChange(item.range)}
+                  className={`text-left p-3 rounded-xl border transition-all ${
+                    isActive
+                      ? isDarkMode
+                        ? "bg-maroon/20 border-maroon/60 ring-1 ring-maroon/40"
+                        : "bg-maroon/5 border-maroon/40 ring-1 ring-maroon/20"
+                      : isDarkMode
+                      ? "bg-gray-900/60 border-gray-800 hover:border-gray-700"
+                      : "bg-white border-gray-200 hover:border-gray-300"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span
+                      className={`text-[10px] font-bold uppercase tracking-wider ${
+                        isActive ? "text-gold" : "text-gray-400"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                    {item.isPotentiallyTruncated && (
+                      <span
+                        title="Fetch limit reached — click to load all events for full accuracy"
+                        className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30"
+                      >
+                        Partial
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-lg font-black mt-1 flex items-baseline gap-1.5">
+                    <span>{formatAvgUsersPerDay(item.avgUsersPerDay)}</span>
+                    <span className="text-[11px] font-semibold text-gray-400">/ day</span>
+                  </div>
+                  <div className="text-[11px] text-gray-400 mt-0.5">
+                    {item.totalDailyUsers} total across {item.days}{" "}
+                    {item.days === 1 ? "day" : "days"}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Series Toggle Legend */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3">

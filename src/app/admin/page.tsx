@@ -15,6 +15,7 @@ import DailyAnalyticsLineChart, {
   DailyLinePoint,
   LineChartRange,
   RangeRatioSummary,
+  RangeUserAverage,
   formatInquiryToUserRatio,
 } from "@/components/admin/DailyAnalyticsLineChart";
 import { toast } from "@/components/ui/sonner";
@@ -263,6 +264,41 @@ const parseYYYYMMDDToUTC = (dateStr: string): Date | null => {
 };
 
 const formatUTCToYYYYMMDD = (d: Date): string => d.toISOString().split("T")[0];
+
+const LINE_CHART_RANGE_META: Array<{ id: LineChartRange; label: string }> = [
+  { id: "7d", label: "7 Days" },
+  { id: "28d", label: "28 Days" },
+  { id: "3m", label: "3 Months" },
+  { id: "1y", label: "1 Year" },
+  { id: "all", label: "All Time" },
+];
+
+const getLineChartRangeStartUTC = (
+  range: LineChartRange,
+  todayUTC: Date,
+  validSortedDates: string[]
+): Date => {
+  const startUTC = new Date(todayUTC.getTime());
+  if (range === "7d") {
+    startUTC.setUTCDate(startUTC.getUTCDate() - 6);
+  } else if (range === "28d") {
+    startUTC.setUTCDate(startUTC.getUTCDate() - 27);
+  } else if (range === "3m") {
+    startUTC.setUTCMonth(startUTC.getUTCMonth() - 3);
+  } else if (range === "1y") {
+    startUTC.setUTCFullYear(startUTC.getUTCFullYear() - 1);
+  } else if (validSortedDates.length > 0) {
+    const earliest = parseYYYYMMDDToUTC(validSortedDates[0]);
+    if (earliest && earliest <= todayUTC) {
+      startUTC.setTime(earliest.getTime());
+    } else {
+      startUTC.setUTCDate(startUTC.getUTCDate() - 27);
+    }
+  } else {
+    startUTC.setUTCDate(startUTC.getUTCDate() - 27);
+  }
+  return startUTC;
+};
 
 const GoogleSearchConsoleIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
@@ -660,12 +696,24 @@ export default function AdminDashboardPage() {
 
   const isFetchTruncated = fetchLimit > 0 && analyticsLogs.length >= fetchLimit;
 
+  const oldestLoadedDateKey = useMemo(() => {
+    if (analyticsLogs.length === 0) return "";
+    const lastLog = analyticsLogs[analyticsLogs.length - 1];
+    return getISTDateString(lastLog.visitedAtISO) || lastLog.dateString || "";
+  }, [analyticsLogs]);
+
   const handleLineChartRangeChange = (nextRange: LineChartRange) => {
     setLineChartRange(nextRange);
-    if (
-      (nextRange === "3m" || nextRange === "1y" || nextRange === "all") &&
-      isFetchTruncated
-    ) {
+    if (!isFetchTruncated) return;
+    if (nextRange === "3m" || nextRange === "1y" || nextRange === "all") {
+      setFetchLimit(0);
+      return;
+    }
+    const todayIST = getTodayISTString();
+    const todayUTC = parseYYYYMMDDToUTC(todayIST) || new Date();
+    const startUTC = getLineChartRangeStartUTC(nextRange, todayUTC, []);
+    const startDateKey = formatUTCToYYYYMMDD(startUTC);
+    if (oldestLoadedDateKey && startDateKey <= oldestLoadedDateKey) {
       setFetchLimit(0);
     }
   };
@@ -678,32 +726,11 @@ export default function AdminDashboardPage() {
     const statsMap = new Map<string, (typeof dailyStats)[0]>();
     dailyStats.forEach((d) => statsMap.set(d.date, d));
 
-    const startUTC = new Date(todayUTC.getTime());
-    if (lineChartRange === "7d") {
-      startUTC.setUTCDate(startUTC.getUTCDate() - 6);
-    } else if (lineChartRange === "28d") {
-      startUTC.setUTCDate(startUTC.getUTCDate() - 27);
-    } else if (lineChartRange === "3m") {
-      startUTC.setUTCMonth(startUTC.getUTCMonth() - 3);
-    } else if (lineChartRange === "1y") {
-      startUTC.setUTCFullYear(startUTC.getUTCFullYear() - 1);
-    } else {
-      // "all" — earliest valid date recorded in analytics
-      const validDates = dailyStats
-        .map((d) => d.date)
-        .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= "2020-01-01")
-        .sort();
-      if (validDates.length > 0) {
-        const earliest = parseYYYYMMDDToUTC(validDates[0]);
-        if (earliest && earliest <= todayUTC) {
-          startUTC.setTime(earliest.getTime());
-        } else {
-          startUTC.setUTCDate(startUTC.getUTCDate() - 27);
-        }
-      } else {
-        startUTC.setUTCDate(startUTC.getUTCDate() - 27);
-      }
-    }
+    const validDates = dailyStats
+      .map((d) => d.date)
+      .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= "2020-01-01")
+      .sort();
+    const startUTC = getLineChartRangeStartUTC(lineChartRange, todayUTC, validDates);
 
     const startDateKey = formatUTCToYYYYMMDD(startUTC);
     const points: DailyLinePoint[] = [];
@@ -792,6 +819,44 @@ export default function AdminDashboardPage() {
 
     return { lineChartData: points, lineChartSummary: summary };
   }, [dailyStats, effectiveBaseLogs, lineChartRange]);
+
+  const rangeUserAverages = useMemo<RangeUserAverage[]>(() => {
+    const todayIST = getTodayISTString();
+    const todayUTC = parseYYYYMMDDToUTC(todayIST) || new Date();
+    const validDates = dailyStats
+      .map((d) => d.date)
+      .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= "2020-01-01")
+      .sort();
+
+    return LINE_CHART_RANGE_META.map(({ id, label }) => {
+      const startUTC = getLineChartRangeStartUTC(id, todayUTC, validDates);
+      const startDateKey = formatUTCToYYYYMMDD(startUTC);
+      const days = Math.min(
+        3660,
+        Math.max(1, Math.round((todayUTC.getTime() - startUTC.getTime()) / 86400000) + 1)
+      );
+
+      let totalDailyUsers = 0;
+      dailyStats.forEach((d) => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d.date) && d.date >= startDateKey && d.date <= todayIST) {
+          totalDailyUsers += d.uniqueVisitors;
+        }
+      });
+
+      const isPotentiallyTruncated =
+        isFetchTruncated &&
+        (id === "all" || (Boolean(oldestLoadedDateKey) && startDateKey <= oldestLoadedDateKey));
+
+      return {
+        range: id,
+        label,
+        avgUsersPerDay: totalDailyUsers / days,
+        days,
+        totalDailyUsers,
+        isPotentiallyTruncated,
+      };
+    });
+  }, [dailyStats, isFetchTruncated, oldestLoadedDateKey]);
 
   const maxDailyMetric = useMemo(() => {
     const vals = chartDays.map((d) =>
@@ -2104,6 +2169,7 @@ export default function AdminDashboardPage() {
               onRangeChange={handleLineChartRangeChange}
               data={lineChartData}
               summary={lineChartSummary}
+              rangeUserAverages={rangeUserAverages}
               isDarkMode={isDarkMode}
               selectedSpecificDate={selectedSpecificDate}
               onSelectDate={setSelectedSpecificDate}
