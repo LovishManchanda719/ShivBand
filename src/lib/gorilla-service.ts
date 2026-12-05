@@ -57,7 +57,7 @@ export const GORILLA_SERVICE: Service = {
   quoteDescription: "Your quote depends on the venue, performance duration and any add-ons you choose. Send your date, venue, event type and preferred timing for an exact quote.",
   relatedServices: ["dhol-wale", "dj-on-wheels", "wedding-band"],
   relatedHeading: "Pair the gorilla with live music",
-  images: GORILLA_PHOTOS.map(({ restoredSrc, alt, focus }) => ({ src: restoredSrc, alt, focus })),
+  images: GORILLA_PHOTOS,
   photoGallery: {
     heading: "Gorilla mascot photos",
     caption: "AI-restored stills from Shiv Band’s wedding procession at Golden Moments.",

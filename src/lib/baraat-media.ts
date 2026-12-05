@@ -2,10 +2,10 @@
 import type { ServiceVideo } from "./services";
 
 export const GORILLA_PHOTOS = [
-  { src: "/images/gorilla-mascot/gorilla-dance-in-baraat.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-dance-in-baraat-restored.jpg", alt: "Gorilla mascot dancing beside a drum during a Shiv Band baraat", focus: "50% 65%" },
-  { src: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue-restored.jpg", alt: "Gorilla performer dancing outside the Golden Moments wedding venue", focus: "65% 62%" },
-  { src: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights-restored.jpg", alt: "Gorilla performer with outstretched arms under red and gold chhatri lights", focus: "50% 60%" },
-  { src: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession-restored.jpg", alt: "Gorilla mascot alongside guests and a lit chhatri in the wedding procession", focus: "35% 62%" },
+  { src: "/images/gorilla-mascot/gorilla-dance-in-baraat-restored.jpg", alt: "Gorilla mascot dancing beside a drum during a Shiv Band baraat", focus: "50% 65%" },
+  { src: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue-restored.jpg", alt: "Gorilla performer dancing outside the Golden Moments wedding venue", focus: "65% 62%" },
+  { src: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights-restored.jpg", alt: "Gorilla performer with outstretched arms under red and gold chhatri lights", focus: "50% 60%" },
+  { src: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession-restored.jpg", alt: "Gorilla mascot alongside guests and a lit chhatri in the wedding procession", focus: "35% 62%" },
 ];
 
 export const BARAAT_PHOTOS = {
@@ -27,21 +27,21 @@ export const BARAAT_PHOTOS = {
 export const BARAAT_VIDEOS = {
   gorillaDanceWithWeddingDrum: {
     src: "/videos/baraat/gorilla-dance-with-wedding-drum.mp4",
-    poster: "/images/gorilla-mascot/gorilla-dance-in-baraat.jpg",
+    poster: "/images/gorilla-mascot/gorilla-dance-in-baraat-restored.jpg",
     title: "Gorilla dance beside the baraat drum",
     description: "A gorilla mascot dances beside a drum with the uniformed band behind it.",
     portrait: true,
   },
   gorillaWeddingEntryGoldenMoments: {
     src: "/videos/baraat/gorilla-wedding-entry-golden-moments.mp4",
-    poster: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue.jpg",
+    poster: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue-restored.jpg",
     title: "Gorilla mascot at the Golden Moments entrance",
     description: "The gorilla dances outside the venue before the camera follows the dhol players and flower baggi.",
     portrait: true,
   },
   gorillaBaraatDanceWithBrassBand: {
     src: "/videos/baraat/gorilla-baraat-dance-with-brass-band.mp4",
-    poster: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights.jpg",
+    poster: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights-restored.jpg",
     title: "Gorilla dance with the brass band",
     description: "The performer dances under chhatri lights as the band plays, then the decorated horses come into view.",
     portrait: true,
@@ -55,7 +55,7 @@ export const BARAAT_VIDEOS = {
   },
   gorillaBaraatProcessionWithDholAndBaggi: {
     src: "/videos/baraat/gorilla-baraat-procession-with-dhol-and-baggi.mp4",
-    poster: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession.jpg",
+    poster: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession-restored.jpg",
     title: "Gorilla, dhol and baggi in one baraat",
     description: "The procession passes with a gorilla performer, red-uniformed drummers and a flower-covered baggi.",
     portrait: true,

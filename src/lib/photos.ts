@@ -8,7 +8,12 @@ export interface LocalPhoto {
 }
 
 export const LOCAL_PHOTOS: LocalPhoto[] = [
-  ...[...GORILLA_PHOTOS, ...Object.values(BARAAT_PHOTOS)].map(({ src, alt }) => ({
+  ...GORILLA_PHOTOS.map(({ src, alt }) => ({
+    id: src,
+    url: src,
+    title: alt + " (AI-restored still)",
+  })),
+  ...Object.values(BARAAT_PHOTOS).map(({ src, alt }) => ({
     id: src,
     url: src,
     title: alt,
@@ -31,9 +36,12 @@ export const LOCAL_PHOTOS: LocalPhoto[] = [
   { id: "lvc2", url: "/images/vintage-car/white-vintage-car-baraat.jpg", title: "Shiv Band white vintage car for wedding baraat and vidaai in Delhi NCR" },
 ];
 
-// Byte-identical copies that exist in /public/images under a second name.
-// Any photo pointing at the alias is treated as the original, so it never shows twice.
+// Aliases for duplicate or superseded website photos so the gallery shows each photo once.
 export const DUPLICATE_ALIASES: Record<string, string> = {
+  "/images/gorilla-mascot/gorilla-dance-in-baraat.jpg": "/images/gorilla-mascot/gorilla-dance-in-baraat-restored.jpg",
+  "/images/gorilla-mascot/gorilla-entry-at-wedding-venue.jpg": "/images/gorilla-mascot/gorilla-entry-at-wedding-venue-restored.jpg",
+  "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights.jpg": "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights-restored.jpg",
+  "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession.jpg": "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession-restored.jpg",
   "/images/1.jpg": "/images/royal-flower-baggi-chariot.jpg",
   "/images/104.jpg": "/images/royal-flower-baggi-chariot.jpg",
   "/images/2.jpg": "/images/royal-wedding-ghodi-shringar.jpg",
