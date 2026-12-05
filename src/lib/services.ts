@@ -1,11 +1,15 @@
 // Service catalogue. Every page under /services/[slug] is generated from this file,
 // including its metadata, FAQ and structured data. Copy is based on what the business offers.
 
-export type ServiceIcon = "music" | "crown" | "flower" | "drum" | "lamp" | "package" | "bagpipe" | "shehnai" | "car";
+import { BARAAT_PHOTOS, BARAAT_VIDEOS } from "./baraat-media";
+import { GORILLA_SERVICE } from "./gorilla-service";
+
+export type ServiceIcon = "music" | "crown" | "flower" | "drum" | "lamp" | "package" | "bagpipe" | "shehnai" | "car" | "party";
 
 export interface ServiceFaq {
   q: string;
   a: string;
+  lang?: string;
 }
 
 export interface ServiceVideo {
@@ -15,6 +19,7 @@ export interface ServiceVideo {
   youtubeId?: string;
   description?: string;
   uploadDate?: string;
+  portrait?: boolean;
 }
 
 export interface Service {
@@ -30,8 +35,16 @@ export interface Service {
   intro: string[]; // paragraphs
   includes: string[];
   occasions: string[];
+  eventUses?: { heading: string; items: { title: string; description: string }[] };
+  serviceAreas?: { name: string; href: string }[];
+  quoteDescription?: string;
+  relatedServices?: string[];
+  relatedHeading?: string;
+  updated?: string;
   images: { src: string; alt: string; focus?: string }[]; // focus = CSS object-position; may be empty until real photos are added
+  photoGallery?: { heading: string; caption: string };
   videos?: ServiceVideo[]; // short muted clips or YouTube reels from real events
+  videoHeading?: string;
   illustrativeImages?: boolean; // true when photos are illustrations, not from a real event
   faqs: ServiceFaq[];
   hindiFaqs?: ServiceFaq[];
@@ -40,8 +53,10 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     slug: "wedding-band",
+    updated: "2026-12-05",
     icon: "music",
     name: "Wedding Band",
+    relatedServices: ["dhol-wale", "dj-on-wheels", "gorilla-mascot"],
     hindi: "शादी के लिए बैंड बाजा — बारात बैंड, दिल्ली",
     h1: "Wedding Band & Baraat Band in Delhi",
     tagline: "Uniformed brass band for the baraat, from Krishna Nagar to all of Delhi NCR.",
@@ -104,8 +119,10 @@ export const SERVICES: Service[] = [
       { src: "/images/shiv-band-brass-band-procession.jpg", alt: "Shiv Band brass band playing in a night baraat procession in Delhi" },
       { src: "/images/shiv-band-ceremonial-trumpet-player.jpg", alt: "Shiv Band trumpet player in red ceremonial uniform" },
       { src: "/images/brass-band-chhatri-lights.jpg", alt: "Wedding band musicians walking with chhatri lights at night" },
+      BARAAT_PHOTOS.brassBandAndChhatriLightsWeddingProcession,
     ],
     videos: [
+      BARAAT_VIDEOS.shivBandBaraatWithDholLightsAndBaggi,
       {
         youtubeId: "BmgF2MWPkDw",
         poster: "https://i.ytimg.com/vi/BmgF2MWPkDw/hqdefault.jpg",
@@ -245,8 +262,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "flower-baggi-rath",
+    updated: "2026-12-05",
     icon: "flower",
     name: "Baggi & Rath",
+    relatedServices: ["wedding-band", "wedding-lights", "gorilla-mascot"],
     hindi: "शादी के लिए फूलों वाली बग्गी और रथ",
     h1: "Flower Baggi & Rath for Wedding in Delhi",
     tagline: "Flower-decorated baggi and royal rath for the groom or bride's entry.",
@@ -289,7 +308,12 @@ export const SERVICES: Service[] = [
       "Shobha Yatra, Nagar Kirtan & religious jhankis",
       "Dussehra, Ram Barat & temple processions",
     ],
-    images: [{ src: "/images/royal-flower-baggi-chariot.jpg", alt: "Royal flower-decorated wedding baggi chariot by Shiv Band & Light House, Delhi" }],
+    images: [
+      { src: "/images/royal-flower-baggi-chariot.jpg", alt: "Royal flower-decorated wedding baggi chariot by Shiv Band & Light House, Delhi" },
+      BARAAT_PHOTOS.illuminatedFlowerBaggiAtNight,
+      BARAAT_PHOTOS.decoratedBaggiHorsesAndCanopy,
+    ],
+    videos: [BARAAT_VIDEOS.illuminatedFlowerBaggiCarriageNightBaraat, BARAAT_VIDEOS.twoHorseFlowerBaggiSideView],
     faqs: [
       {
         q: "What is the difference between a baggi and a rath?",
@@ -636,8 +660,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "dj-on-wheels",
+    updated: "2026-12-05",
     icon: "music",
     name: "DJ on Wheels",
+    relatedServices: ["wedding-band", "dhol-wale", "gorilla-mascot"],
     hindi: "शादी के लिए डीजे ऑन व्हील्स — बारात ट्रॉली, दिल्ली",
     h1: "DJ on Wheels & Baraat Trolley in Delhi NCR",
     tagline: "Mobile DJ trolley with high-bass sound, LED truss and silent generator for baraat dancing.",
@@ -995,8 +1021,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "corporate-inauguration-events",
+    updated: "2026-12-05",
     icon: "music",
     name: "Corporate & Openings",
+    relatedServices: ["wedding-band", "dhol-wale", "gorilla-mascot"],
     hindi: "शोरूम ओपनिंग, कॉर्पोरेट इवेंट, मुंडन और जागरण के लिए बैंड व ढोल",
     h1: "Band, Dhol & Shehnai for Corporate Events, Openings & Family Functions in Delhi",
     tagline: "Showroom inaugurations, corporate launches, school annual days, Mundan & Jagran setups.",
@@ -1049,6 +1077,7 @@ export const SERVICES: Service[] = [
       },
     ],
   },
+  GORILLA_SERVICE,
 ];
 
 export const getService = (slug: string) => SERVICES.find((s) => s.slug === slug);

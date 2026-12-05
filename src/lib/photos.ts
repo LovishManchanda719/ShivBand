@@ -1,4 +1,6 @@
 // Built-in photos shipped with the site (in /public/images). Duplicates removed.
+import { BARAAT_PHOTOS, GORILLA_PHOTOS } from "./baraat-media";
+
 export interface LocalPhoto {
   id: string;
   url: string;
@@ -6,6 +8,11 @@ export interface LocalPhoto {
 }
 
 export const LOCAL_PHOTOS: LocalPhoto[] = [
+  ...[...GORILLA_PHOTOS, ...Object.values(BARAAT_PHOTOS)].map(({ src, alt }) => ({
+    id: src,
+    url: src,
+    title: alt,
+  })),
   { id: "l-hero", url: "/images/shiv-band-luxury-royal-brass-band.jpg", title: "Shiv Band luxury royal brass band ensemble at grand wedding palace in Delhi" },
   { id: "lvc1", url: "/images/vintage-car/red-vintage-car-groom.jpg", title: "Shiv Band red vintage car leading a night baraat with celebratory fireworks in Delhi" },
   { id: "l2", url: "/images/royal-wedding-ghodi-shringar.jpg", title: "Shiv Band white wedding safed ghodi in royal peacock shringar" },

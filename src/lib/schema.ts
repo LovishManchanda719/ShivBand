@@ -215,9 +215,15 @@ export const serviceSchema = (s: Service) => ({
   provider: { "@id": BUSINESS_ID },
   areaServed: [
     { "@type": "AdministrativeArea", name: "Delhi NCR" },
-    ...AREAS_SERVED.map((name) => ({ "@type": "Place", name: `${name}, Delhi NCR` })),
+    ...(s.serviceAreas?.map(({ name }) => name) ?? AREAS_SERVED.map((name) => `${name}, Delhi NCR`))
+      .map((name) => ({ "@type": "Place", name })),
   ],
-  offers: {
+  offers: s.quoteDescription ? {
+    "@type": "Offer",
+    priceCurrency: "INR",
+    description: s.quoteDescription,
+    url: `${SITE_URL}/services/${s.slug}#book`,
+  } : {
     "@type": "Offer",
     priceCurrency: "INR",
     priceSpecification: {

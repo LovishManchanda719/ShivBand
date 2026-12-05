@@ -6,6 +6,7 @@ import { getVideos, type Video } from "@/lib/firebase";
 import { trackEvent } from "@/lib/analytics";
 import { SITE } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
+import { BARAAT_VIDEOS } from "@/lib/baraat-media";
 
 const ytId = (url: string) =>
   url?.match(/(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?/\s]{11})/)?.[1] || null;
@@ -17,22 +18,25 @@ interface GalleryVideoItem {
   thumbnail: string;
   youtubeId?: string;
   src?: string;
+  portrait?: boolean;
 }
 
-const LOCAL_SERVICE_VIDEOS: GalleryVideoItem[] = SERVICES.flatMap((s) =>
-  (s.videos || [])
-    .filter((v) => v.src)
-    .map((v) => ({
-      id: `local-${s.slug}-${v.src}`,
-      title: v.title,
-      description: v.description,
-      thumbnail: v.poster,
-      src: v.src,
-    }))
-);
+const localVideosBySource = new Map<string, GalleryVideoItem>();
+for (const video of [...Object.values(BARAAT_VIDEOS), ...SERVICES.flatMap((service) => service.videos ?? [])]) {
+  if (!video.src || localVideosBySource.has(video.src)) continue;
+  localVideosBySource.set(video.src, {
+    id: `local-${video.src}`,
+    title: video.title,
+    description: video.description,
+    thumbnail: video.poster,
+    src: video.src,
+    portrait: video.portrait,
+  });
+}
+const LOCAL_SERVICE_VIDEOS = Array.from(localVideosBySource.values());
 
 export default function VideoGallery() {
-  const [videos, setVideos] = useState<GalleryVideoItem[] | null>(null);
+  const [videos, setVideos] = useState<GalleryVideoItem[]>(LOCAL_SERVICE_VIDEOS);
   const [playing, setPlaying] = useState<GalleryVideoItem | null>(null);
 
   useEffect(() => {
@@ -62,16 +66,6 @@ export default function VideoGallery() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [playing]);
-
-  if (videos === null) {
-    return (
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="aspect-video animate-pulse rounded-2xl bg-sand" />
-        ))}
-      </div>
-    );
-  }
 
   if (videos.length === 0) {
     return (
@@ -104,7 +98,7 @@ export default function VideoGallery() {
                   src={v.thumbnail}
                   alt={v.title}
                   loading="lazy"
-                  className="h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.03]"
+                  className={`h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.03] ${v.portrait ? "object-[center_60%]" : ""}`}
                 />
                 <span className="absolute inset-0 flex items-center justify-center">
                   <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-ivory/95 text-maroon shadow-lg transition-transform group-hover:scale-105">
@@ -120,11 +114,11 @@ export default function VideoGallery() {
       </ul>
 
       {playing && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/95 p-4" role="dialog" aria-modal="true" onClick={() => setPlaying(null)}>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-ink/95 p-4" role="dialog" aria-modal="true" aria-label={playing.title} onClick={() => setPlaying(null)}>
           <button onClick={() => setPlaying(null)} aria-label="Close video" className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-ivory hover:bg-white/10">
             <X className="h-5 w-5" strokeWidth={1.5} />
           </button>
-          <div className="aspect-video w-full max-w-5xl overflow-hidden rounded-2xl bg-black" onClick={(e) => e.stopPropagation()}>
+          <div className={`overflow-hidden rounded-2xl bg-black ${playing.portrait ? "aspect-[9/16] max-h-[80svh] w-full max-w-[45svh]" : "aspect-video w-full max-w-5xl"}`} onClick={(e) => e.stopPropagation()}>
             {playing.src ? (
               <video
                 src={playing.src}
@@ -132,6 +126,7 @@ export default function VideoGallery() {
                 controls
                 autoPlay
                 playsInline
+                aria-label={playing.title}
                 className="h-full w-full"
               />
             ) : (

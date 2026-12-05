@@ -29,17 +29,30 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
+  const path = `/services/${s.slug}`;
+  const image = s.images[0] && { url: s.images[0].src, alt: s.images[0].alt };
   return {
     title: s.metaTitle,
     description: s.metaDescription,
     keywords: s.keywords,
-    alternates: { canonical: `/services/${s.slug}` },
+    alternates: { canonical: path },
     openGraph: {
+      type: "website",
+      locale: "en_IN",
+      siteName: SITE.shortName,
       title: `${s.metaTitle} | ${SITE.name}`,
       description: s.metaDescription,
-      url: `/services/${s.slug}`,
-      ...(s.images[0] ? { images: [{ url: s.images[0].src, alt: s.images[0].alt }] } : {}),
+      url: path,
+      ...(image ? { images: [image] } : {}),
     },
+    ...(image ? {
+      twitter: {
+        card: "summary_large_image",
+        title: s.metaTitle,
+        description: s.metaDescription,
+        images: [image],
+      },
+    } : {}),
   };
 }
 
@@ -54,7 +67,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
     { name: "Services", path: "/services" },
     { name: s.name, path: `/services/${s.slug}` },
   ];
-  const related = SERVICES.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const related = s.relatedServices
+    ? SERVICES.filter((service) => s.relatedServices?.includes(service.slug))
+    : SERVICES.filter((service) => service.slug !== s.slug).slice(0, 3);
   const relevantGuides = GUIDES.filter((g) => g.related.includes(s.slug));
   const [lead, ...more] = s.images;
 
@@ -83,7 +98,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <p lang="hi" className="mt-4 font-hindi text-[18px] text-maroon sm:text-[20px]">
               {s.hindi}
             </p>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-stone">{s.tagline}</p>
+            <p className="service-description mt-6 max-w-xl text-[17px] leading-relaxed text-stone">{s.tagline}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#book" className="btn-primary">
                 Check availability
@@ -120,14 +135,18 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
             </div>
-            <h3 className="eyebrow mt-10">Perfect for</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {s.occasions.map((o) => (
-                <li key={o} className="rounded-full border border-line px-4 py-1.5 text-[14px] text-ink">
-                  {o}
-                </li>
-              ))}
-            </ul>
+            {s.occasions.length > 0 && (
+              <>
+                <h3 className="eyebrow mt-10">Perfect for</h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {s.occasions.map((o) => (
+                    <li key={o} className="rounded-full border border-line px-4 py-1.5 text-[14px] text-ink">
+                      {o}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <div className="rounded-3xl border border-line bg-ivory p-8">
@@ -141,7 +160,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 ))}
               </ul>
               <p className="mt-8 border-t border-line pt-6 text-[14px] text-stone">
-                Prices depend on troop size, setup and distance. Call or WhatsApp for an exact custom quote.
+                {s.quoteDescription ?? "Prices depend on troop size, setup and distance. Call or WhatsApp for an exact custom quote."}
               </p>
               <a
                 href={whatsappLink(`Hello Shiv Band, I would like a quote for ${s.name}.`)}
@@ -156,12 +175,34 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </div>
       </section>
 
+      {s.eventUses && (
+        <section className="container pt-16 sm:pt-20" aria-labelledby="event-uses">
+          <h2 id="event-uses" className="font-display text-[30px] leading-tight text-ink sm:text-[38px]">
+            {s.eventUses.heading}
+          </h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {s.eventUses.items.map(({ title, description }) => (
+              <article key={title} className="rounded-2xl border border-line bg-white p-6">
+                <h3 className="font-display text-xl text-ink">{title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-stone">{description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
       {more.length > 0 && (
         <section className="container py-20" aria-label={`${s.name} photos`}>
+          {s.photoGallery && (
+            <div className="mb-8">
+              <h2 className="font-display text-[30px] leading-tight text-ink sm:text-[38px]">{s.photoGallery.heading}</h2>
+              <p className="mt-3 text-[15px] text-stone">{s.photoGallery.caption}</p>
+            </div>
+          )}
           <div className={`grid gap-4 ${more.length > 1 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {more.map((im) => (
               <div key={im.src} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-sand">
-                <Image src={im.src} alt={im.alt} fill sizes="(min-width: 640px) 33vw, 90vw" className="photo-grade object-cover" />
+                <Image src={im.src} alt={im.alt} fill sizes="(min-width: 640px) 33vw, 90vw" className="photo-grade object-cover" style={im.focus ? { objectPosition: im.focus } : undefined} />
               </div>
             ))}
           </div>
@@ -183,13 +224,15 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         <section className="container pb-20" aria-label={`${s.name} videos`}>
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="eyebrow text-gold mb-2 flex items-center gap-2">
-                <span className="font-hindi text-maroon font-semibold">असली बारात वीडियो</span>
-                <span>·</span>
-                <span>Live Baraat Proof</span>
-              </p>
+              {!s.videoHeading && (
+                <p className="eyebrow text-gold mb-2 flex items-center gap-2">
+                  <span lang="hi" className="font-hindi text-maroon font-semibold">असली बारात वीडियो</span>
+                  <span>·</span>
+                  <span>Live Baraat Proof</span>
+                </p>
+              )}
               <h2 className="font-display text-[30px] leading-tight text-ink sm:text-[38px]">
-                Watch {s.name} live in action
+                {s.videoHeading ?? `Watch ${s.name} live in action`}
               </h2>
             </div>
             <a
@@ -204,7 +247,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
           <div className={`grid gap-6 ${s.videos.length > 2 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"}`}>
             {s.videos.map((v) => (
               <figure key={v.youtubeId || v.src} className="flex flex-col">
-                <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-ink shadow-sm">
+                <div className={`relative w-full overflow-hidden rounded-2xl bg-ink shadow-sm ${v.portrait ? "aspect-[4/5] max-h-[460px]" : "aspect-video"}`}>
                   {v.youtubeId ? (
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?rel=0`}
@@ -223,7 +266,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                       playsInline
                       loop
                       preload="none"
-                      className="h-full w-full object-cover"
+                      aria-label={v.title}
+                      className={`h-full w-full ${v.portrait ? "object-contain" : "object-cover"}`}
                     />
                   )}
                 </div>
@@ -235,6 +279,24 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 </figcaption>
               </figure>
             ))}
+          </div>
+        </section>
+      )}
+
+      {s.serviceAreas && (
+        <section className="container pb-16" aria-labelledby="service-coverage">
+          <div className="rounded-3xl border border-line bg-white p-6 sm:p-10">
+            <h2 id="service-coverage" className="font-display text-[30px] leading-tight text-ink sm:text-[38px]">
+              {s.name} hire across Delhi NCR
+            </h2>
+            <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-stone">
+              Our team is based on Parwana Road in Krishna Nagar, East Delhi. Send your venue or map pin to confirm travel and availability for your date.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              {s.serviceAreas.map(({ name, href }) => (
+                <li key={href}><Link href={href} className="link-underline text-maroon">{name}</Link></li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
@@ -265,7 +327,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 <h2 className="font-display text-[26px] leading-tight text-ink sm:text-[32px]">
                   {s.name} — ज़रूरी सवाल और जवाब
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-stone">
+                <p lang="hi" className="mt-3 font-hindi text-[15px] leading-relaxed text-stone">
                   दिल्ली एनसीआर में शादी, बारात और बुकिंग से जुड़े सबसे आम सवाल। सीधा रेट और बुकिंग जानकारी के लिए कॉल या व्हाट्सएप करें।
                 </p>
                 <div className="mt-6">
@@ -330,7 +392,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       {/* Related */}
       <section className="container py-20 sm:py-24">
-        <SectionHeading eyebrow="Add to your baraat" title="Other services" className="mb-14" />
+        <SectionHeading eyebrow={s.relatedHeading ? undefined : "Add to your baraat"} title={s.relatedHeading ?? "Other services"} className="mb-14" />
         <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 sm:gap-y-16 lg:grid-cols-3">
           {related.map((r) => (
             <ServiceCard key={r.slug} service={r} index={SERVICES.indexOf(r)} />

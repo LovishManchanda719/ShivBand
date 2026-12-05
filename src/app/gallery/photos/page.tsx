@@ -91,7 +91,7 @@ export default function PhotoGalleryPage() {
             Photos from our <em className="italic text-maroon">baraats</em>
           </>
         }
-        intro="Band, ghodi, baggi, dhol and lights — real photos from Shiv Band & Light House, Krishna Nagar."
+        intro="Dancing gorilla, brass band, flower baggi, dhol and chhatri lights from Shiv Band & Light House baraats."
       >
         <GalleryTabs active="photos" />
       </PageHeader>

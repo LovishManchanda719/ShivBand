@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 
 // Stable release date for static pages prevents false lastmod shifts on every crawler request
 const STATIC_LASTMOD = new Date("2026-11-26T00:00:00.000Z");
+const GALLERY_LASTMOD = new Date("2026-12-05T00:00:00.000Z");
 
 // Next.js's built-in sitemap serializer interpolates values directly into XML without escaping.
 const escapeXml = (value: string) =>
@@ -42,12 +43,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      ...page("/", 1, "weekly"),
+      ...page("/", 1, "weekly", GALLERY_LASTMOD),
       images: HOME_IMAGES.map(escapeXml),
     },
-    page("/services", 0.9),
+    page("/services", 0.9, "monthly", GALLERY_LASTMOD),
     ...SERVICES.map((s) => ({
-      ...page(`/services/${s.slug}`, 0.9),
+      ...page(`/services/${s.slug}`, 0.9, "monthly", s.updated ? new Date(s.updated) : undefined),
       images: s.images.map((i) => escapeXml(`${SITE_URL}${i.src}`)),
     })),
     page("/packages", 0.95, "weekly"),
@@ -57,10 +58,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/guides", 0.7),
     ...GUIDES.map((g) => page(`/guides/${g.slug}`, 0.7, "monthly", new Date(g.updated))),
     {
-      ...page("/gallery/photos", 0.8, "weekly"),
+      ...page("/gallery/photos", 0.8, "weekly", GALLERY_LASTMOD),
       images: LOCAL_PHOTOS.map((p) => escapeXml(`${SITE_URL}${p.url}`)),
     },
-    page("/gallery/videos", 0.7, "weekly"),
+    page("/gallery/videos", 0.7, "weekly", GALLERY_LASTMOD),
     page("/reviews", 0.7, "weekly"),
     page("/feedback", 0.4),
     page("/privacy", 0.2, "yearly"),
