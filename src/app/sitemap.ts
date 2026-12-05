@@ -4,6 +4,7 @@ import { GUIDES } from "@/lib/guides";
 import { LOCATIONS } from "@/lib/locations";
 import { LOCAL_PHOTOS } from "@/lib/photos";
 import { SITE_URL } from "@/lib/site";
+import { GORILLA_WEDDING_VIDEO } from "@/lib/gorilla-wedding-video";
 
 // Stable release date for static pages prevents false lastmod shifts on every crawler request
 const STATIC_LASTMOD = new Date("2026-11-26T00:00:00.000Z");
@@ -62,6 +63,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: LOCAL_PHOTOS.map((p) => escapeXml(`${SITE_URL}${p.url}`)),
     },
     page("/gallery/videos", 0.7, "weekly", GALLERY_LASTMOD),
+    {
+      ...page(GORILLA_WEDDING_VIDEO.path, 0.7, "monthly", new Date(GORILLA_WEDDING_VIDEO.uploadDate)),
+      videos: [{
+        title: escapeXml(GORILLA_WEDDING_VIDEO.title),
+        description: escapeXml(GORILLA_WEDDING_VIDEO.description),
+        thumbnail_loc: escapeXml(`${SITE_URL}${GORILLA_WEDDING_VIDEO.poster}`),
+        content_loc: escapeXml(`${SITE_URL}${GORILLA_WEDDING_VIDEO.src}`),
+        duration: GORILLA_WEDDING_VIDEO.durationSeconds,
+        publication_date: GORILLA_WEDDING_VIDEO.uploadDate,
+      }],
+    },
     page("/reviews", 0.7, "weekly"),
     page("/feedback", 0.4),
     page("/privacy", 0.2, "yearly"),

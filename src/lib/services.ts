@@ -45,6 +45,7 @@ export interface Service {
   photoGallery?: { heading: string; caption: string; heroCaption?: string };
   videos?: ServiceVideo[]; // short muted clips or YouTube reels from real events
   videoHeading?: string;
+  watchPage?: { href: string; label: string };
   illustrativeImages?: boolean; // true when photos are illustrations, not from a real event
   faqs: ServiceFaq[];
   hindiFaqs?: ServiceFaq[];

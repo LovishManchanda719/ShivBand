@@ -107,6 +107,11 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 <Phone className="h-4 w-4" strokeWidth={1.5} /> {SITE.phones[0].display}
               </a>
             </div>
+            {s.watchPage && (
+              <Link href={s.watchPage.href} className="link-underline mt-5 text-maroon">
+                {s.watchPage.label} <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+            )}
           </div>
           <div className="lg:col-span-5">
             <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-t-[999px] rounded-b-3xl bg-sand ring-1 ring-gold/50 ring-offset-4 ring-offset-ivory">

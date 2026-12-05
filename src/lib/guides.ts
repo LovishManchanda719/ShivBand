@@ -93,7 +93,7 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    related: ["wedding-band", "ghodi-for-wedding", "wedding-lights"],
+    related: ["wedding-band", "ghodi-for-wedding", "wedding-lights", "gorilla-mascot"],
   },
   {
     slug: "how-to-choose-wedding-band",

@@ -1,17 +1,19 @@
 import { BARAAT_VIDEOS, GORILLA_PHOTOS } from "./baraat-media";
 import type { Service } from "./services";
 import { SITE } from "./site";
+import { GORILLA_WEDDING_VIDEO } from "./gorilla-wedding-video";
 
 export const GORILLA_SERVICE: Service = {
   slug: "gorilla-mascot",
   icon: "party",
   name: "Dancing Gorilla Mascot",
   hindi: "शादी, बारात और पार्टी के लिए गोरिल्ला डांस बुकिंग — दिल्ली एनसीआर",
-  h1: "Dancing Gorilla for Weddings & Events in Delhi NCR",
-  tagline: "Book a costumed gorilla performer for your baraat, wedding entry, birthday party, college fest or corporate event across Delhi NCR.",
-  metaTitle: "Dancing Gorilla Booking in Delhi NCR",
-  metaDescription: "Hire a dancing gorilla mascot in Delhi NCR for wedding baraats, processions, birthday parties, college fests and corporate events. See real photos and get a quote.",
+  h1: "Dancing Gorilla for Wedding Baraats in Delhi NCR",
+  tagline: "Hire a live gorilla mascot for your wedding baraat, groom entry, sangeet or reception. Shiv Band takes bookings across Delhi NCR for weddings, parties and other events.",
+  metaTitle: "Gorilla for Wedding in Delhi NCR – Booking & Price",
+  metaDescription: "Book a dancing gorilla for your wedding in Delhi NCR. Watch a real Shiv Band baraat, see what affects the price, and check availability for your venue and date.",
   keywords: [
+    "gorilla for wedding",
     "gorilla for wedding Delhi",
     "gorilla dance booking Delhi",
     "dancing gorilla hire Delhi NCR",
@@ -23,7 +25,7 @@ export const GORILLA_SERVICE: Service = {
     "बारात के लिए गोरिल्ला डांस",
   ],
   intro: [
-    "Shiv Band & Light House provides a live dancing gorilla mascot from Krishna Nagar, East Delhi. A performer in a full gorilla costume can join your wedding procession, make a surprise entrance, dance with guests or pose for photos.",
+    "Shiv Band & Light House hires out a live wedding gorilla performer from Krishna Nagar, East Delhi. The performer arrives in a full gorilla costume and can dance with the baraat, make a surprise entrance at the venue or join guests for photos.",
     "For a baraat, tell us where you want the gorilla to join and whether the dance should start with the dhol, brass band or DJ. For a party, campus fest or brand event, choose a moment in your run of show, such as the stage opening, dance-floor entry or guest welcome.",
   ],
   includes: [
@@ -36,7 +38,8 @@ export const GORILLA_SERVICE: Service = {
   eventUses: {
     heading: "Ways to book a dancing gorilla",
     items: [
-      { title: "Weddings & baraats", description: "Bring the gorilla into the groom’s procession, cue a surprise entry at the gate, or build a dance-floor moment for the sangeet, cocktail night, reception or after-party." },
+      { title: "Baraat dance & groom entry", description: "Pick where the gorilla joins your baraat, such as the first dhol stop or the venue gate. Send the route and agree on a band, dhol or DJ cue so the performer enters when the groom and guests are ready." },
+      { title: "Sangeet & reception surprise", description: "Plan a short dance to a favourite song, open the dance floor after the couple’s entry or set aside time for guest photos. Share the timing with your DJ and venue coordinator." },
       { title: "Processions & community events", description: "Plan a roaming appearance for a parade, carnival, mela or community celebration. Share the route, meeting point and the area available to move with the crowd." },
       { title: "Birthdays & private parties", description: "Use a favourite song for the entrance, plan a birthday surprise or set aside time for group photos. For a children’s party, tell us how you want the mascot to interact with guests." },
       { title: "College fests & campus events", description: "Plan a stage opener or crowd interaction for a cultural fest, freshers’ party, farewell or annual day. Share the stage layout and put us in touch with the event or sound coordinator." },
@@ -69,10 +72,15 @@ export const GORILLA_SERVICE: Service = {
     BARAAT_VIDEOS.gorillaBaraatDanceWithBrassBand,
   ],
   videoHeading: "Watch the gorilla at a real baraat",
+  watchPage: { href: GORILLA_WEDDING_VIDEO.path, label: "Watch a real wedding gorilla dance" },
   updated: "2026-12-05",
   faqs: [
     {
-      q: "How much does it cost to book a dancing gorilla in Delhi NCR?",
+      q: "How do I book a gorilla for a wedding in Delhi NCR?",
+      a: `Call or WhatsApp Shiv Band at ${SITE.phones[0].display} with your wedding date, venue or map pin, and preferred time. Tell us whether you want a baraat dance, groom entry or reception surprise. We’ll confirm availability and quote for that plan.`,
+    },
+    {
+      q: "How much does a gorilla for a wedding cost in Delhi NCR?",
       a: `Shiv Band quotes for your venue, performance duration and any extras such as dhol or a DJ trolley. Send the event date, venue and preferred time on WhatsApp at ${SITE.phones[0].display} for your quote and to check availability.`,
     },
     {
