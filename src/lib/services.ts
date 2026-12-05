@@ -42,7 +42,7 @@ export interface Service {
   relatedHeading?: string;
   updated?: string;
   images: { src: string; alt: string; focus?: string }[]; // focus = CSS object-position; may be empty until real photos are added
-  photoGallery?: { heading: string; caption: string };
+  photoGallery?: { heading: string; caption: string; heroCaption?: string };
   videos?: ServiceVideo[]; // short muted clips or YouTube reels from real events
   videoHeading?: string;
   illustrativeImages?: boolean; // true when photos are illustrations, not from a real event

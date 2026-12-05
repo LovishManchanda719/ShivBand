@@ -2,10 +2,10 @@
 import type { ServiceVideo } from "./services";
 
 export const GORILLA_PHOTOS = [
-  { src: "/images/gorilla-mascot/gorilla-dance-in-baraat.jpg", alt: "Gorilla mascot dancing beside a drum during a Shiv Band baraat", focus: "50% 65%" },
-  { src: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue.jpg", alt: "Gorilla performer dancing outside the Golden Moments wedding venue", focus: "65% 62%" },
-  { src: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights.jpg", alt: "Gorilla performer with outstretched arms under red and gold chhatri lights", focus: "50% 60%" },
-  { src: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession.jpg", alt: "Gorilla mascot alongside guests and a lit chhatri in the wedding procession", focus: "35% 62%" },
+  { src: "/images/gorilla-mascot/gorilla-dance-in-baraat.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-dance-in-baraat-restored.jpg", alt: "Gorilla mascot dancing beside a drum during a Shiv Band baraat", focus: "50% 65%" },
+  { src: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-entry-at-wedding-venue-restored.jpg", alt: "Gorilla performer dancing outside the Golden Moments wedding venue", focus: "65% 62%" },
+  { src: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-performer-under-chhatri-lights-restored.jpg", alt: "Gorilla performer with outstretched arms under red and gold chhatri lights", focus: "50% 60%" },
+  { src: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession.jpg", restoredSrc: "/images/gorilla-mascot/gorilla-mascot-in-wedding-procession-restored.jpg", alt: "Gorilla mascot alongside guests and a lit chhatri in the wedding procession", focus: "35% 62%" },
 ];
 
 export const BARAAT_PHOTOS = {

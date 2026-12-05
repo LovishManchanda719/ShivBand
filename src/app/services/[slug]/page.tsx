@@ -118,6 +118,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 </div>
               )}
             </div>
+            {lead && s.photoGallery?.heroCaption && (
+              <p className="mt-3 text-center text-[12px] text-stone">{s.photoGallery.heroCaption}</p>
+            )}
             {s.illustrativeImages && lead && (
               <p className="mt-3 text-center text-[12px] text-stone">Illustrative image</p>
             )}
