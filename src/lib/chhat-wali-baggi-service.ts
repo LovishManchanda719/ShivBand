@@ -59,8 +59,7 @@ export const CHHAT_WALI_BAGGI: Service = {
   ],
   photoGallery: {
     heading: "Chhat Wali Baggi photos",
-    caption: "AI-restored photos and video stills from Shiv Band’s Golden Moments baraat.",
-    heroCaption: "AI-restored still from Shiv Band’s baraat footage.",
+    caption: "Shiv Band’s Chhat Wali Baggi at the Golden Moments baraat.",
   },
   videos: [
     BARAAT_VIDEOS.illuminatedFlowerBaggiCarriageNightBaraat,

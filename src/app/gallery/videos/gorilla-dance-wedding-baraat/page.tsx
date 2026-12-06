@@ -77,7 +77,7 @@ export default function GorillaWeddingVideoPage() {
               aria-label={video.title}
               className="aspect-[536/960] w-full rounded-2xl bg-ink object-contain"
             />
-            <figcaption className="mt-3 text-sm text-stone">Shiv Band wedding footage · AI-restored cover image</figcaption>
+            <figcaption className="mt-3 text-sm text-stone">Shiv Band wedding footage</figcaption>
           </figure>
           <div className="md:col-start-1 md:row-start-2 md:self-start">
             <Link href="/services/gorilla-mascot" className="btn-primary">

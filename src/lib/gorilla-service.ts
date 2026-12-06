@@ -63,8 +63,7 @@ export const GORILLA_SERVICE: Service = {
   images: GORILLA_PHOTOS,
   photoGallery: {
     heading: "Gorilla mascot photos",
-    caption: "AI-restored stills from Shiv Band’s wedding procession at Golden Moments.",
-    heroCaption: "AI-restored still from Shiv Band’s baraat footage.",
+    caption: "Shiv Band’s wedding procession at Golden Moments.",
   },
   videos: [
     BARAAT_VIDEOS.gorillaDanceWithWeddingDrum,

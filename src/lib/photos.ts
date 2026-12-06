@@ -11,7 +11,7 @@ export const LOCAL_PHOTOS: LocalPhoto[] = [
   ...GORILLA_PHOTOS.map(({ src, alt }) => ({
     id: src,
     url: src,
-    title: alt + " (AI-restored still)",
+    title: alt,
   })),
   ...Object.values(BARAAT_PHOTOS).map(({ src, alt }) => ({
     id: src,
