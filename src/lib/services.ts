@@ -3,6 +3,7 @@
 
 import { BARAAT_PHOTOS, BARAAT_VIDEOS } from "./baraat-media";
 import { GORILLA_SERVICE } from "./gorilla-service";
+import { CHHAT_WALI_BAGGI } from "./chhat-wali-baggi-service";
 
 export type ServiceIcon = "music" | "crown" | "flower" | "drum" | "lamp" | "package" | "bagpipe" | "shehnai" | "car" | "party";
 
@@ -263,10 +264,10 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "flower-baggi-rath",
-    updated: "2026-12-05",
+    updated: "2026-12-06",
     icon: "flower",
     name: "Baggi & Rath",
-    relatedServices: ["wedding-band", "wedding-lights", "gorilla-mascot"],
+    relatedServices: ["wedding-band", "wedding-lights", "chhat-wali-baggi"],
     hindi: "शादी के लिए फूलों वाली बग्गी और रथ",
     h1: "Flower Baggi & Rath for Wedding in Delhi",
     tagline: "Flower-decorated baggi and royal rath for the groom or bride's entry.",
@@ -1078,6 +1079,7 @@ export const SERVICES: Service[] = [
       },
     ],
   },
+  CHHAT_WALI_BAGGI,
   GORILLA_SERVICE,
 ];
 
