@@ -1,5 +1,7 @@
 import { BARAAT_VIDEOS } from "./baraat-media";
 
+export const GORILLA_BARAAT_SHORT_URL = "https://www.youtube.com/shorts/kHbdMZLvves";
+
 export const GORILLA_WEDDING_VIDEO = {
   ...BARAAT_VIDEOS.gorillaDanceWithWeddingDrum,
   path: "/gallery/videos/gorilla-dance-wedding-baraat",

@@ -12,6 +12,9 @@ import BookingForm from "@/components/site/BookingForm";
 import Faq from "@/components/site/Faq";
 import JsonLd from "@/components/site/JsonLd";
 import { SERVICES } from "@/lib/services";
+import { GORILLA_SERVICE } from "@/lib/gorilla-service";
+import { GORILLA_PHOTOS } from "@/lib/baraat-media";
+import { GORILLA_WEDDING_VIDEO } from "@/lib/gorilla-wedding-video";
 import { AREAS_SERVED, SITE, telLink, whatsappLink, yearsServing } from "@/lib/site";
 import { HOME_FAQS, faqSchema } from "@/lib/schema";
 
@@ -104,10 +107,38 @@ export default async function HomePage() {
                 </div>
               ))}
             </div>
+            <section aria-labelledby="home-gorilla-title" className="mt-12 grid overflow-hidden rounded-3xl border border-line bg-ivory sm:grid-cols-[minmax(0,250px)_1fr]">
+              <div className="relative aspect-video bg-sand sm:aspect-auto">
+                <Image
+                  src={GORILLA_PHOTOS[0].src}
+                  alt={GORILLA_PHOTOS[0].alt}
+                  fill
+                  sizes="(min-width: 640px) 250px, 90vw"
+                  className="object-cover object-[center_65%]"
+                />
+                <span className="absolute bottom-2 left-2 rounded bg-ink/85 px-2 py-1 text-[11px] text-ivory">AI-restored still</span>
+              </div>
+              <div className="p-6 sm:px-8 sm:py-7">
+                <h3 id="home-gorilla-title" className="font-display text-[27px] leading-tight text-ink sm:text-[32px]">
+                  Shiv Band’s dancing gorilla
+                </h3>
+                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-stone">
+                  Book our live gorilla mascot for a baraat, groom entry or reception in Delhi NCR. See the performer dance beside the drum at our Golden Moments baraat.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <Link href={`/services/${GORILLA_SERVICE.slug}`} className="link-underline text-maroon">
+                    Book a gorilla for your wedding <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </Link>
+                  <Link href={GORILLA_WEDDING_VIDEO.path} className="link-underline text-maroon">
+                    Watch the baraat clip <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                  </Link>
+                </div>
+              </div>
+            </section>
             <div className="mt-14 border-t border-line pt-8">
               <p className="eyebrow mb-4">Also available</p>
               <ul className="flex flex-wrap gap-2">
-                {SERVICES.filter((s) => !FEATURED.includes(s.slug)).map((s) => (
+                {SERVICES.filter((s) => s.slug !== GORILLA_SERVICE.slug && !FEATURED.includes(s.slug)).map((s) => (
                   <li key={s.slug}>
                     <Link
                       href={`/services/${s.slug}`}

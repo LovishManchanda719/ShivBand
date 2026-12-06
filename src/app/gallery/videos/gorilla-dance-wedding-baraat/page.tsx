@@ -3,7 +3,7 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import JsonLd from "@/components/site/JsonLd";
 import { PageShell } from "@/components/site/PageShell";
-import { GORILLA_WEDDING_VIDEO as video } from "@/lib/gorilla-wedding-video";
+import { GORILLA_BARAAT_SHORT_URL, GORILLA_WEDDING_VIDEO as video } from "@/lib/gorilla-wedding-video";
 import { BUSINESS_ID, breadcrumbSchema } from "@/lib/schema";
 import { SITE, SITE_URL } from "@/lib/site";
 
@@ -83,9 +83,14 @@ export default function GorillaWeddingVideoPage() {
             <Link href="/services/gorilla-mascot" className="btn-primary">
               Book a gorilla for your wedding
             </Link>
-            <Link href="/gallery/videos" className="link-underline mt-4 block text-maroon">
-              See more baraat videos
-            </Link>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+              <a href={GORILLA_BARAAT_SHORT_URL} className="link-underline text-maroon">
+                Watch another gorilla dance on YouTube
+              </a>
+              <Link href="/gallery/videos" className="link-underline text-maroon">
+                See more baraat videos
+              </Link>
+            </div>
           </div>
         </div>
       </section>

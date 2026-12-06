@@ -5,10 +5,12 @@ import { LOCATIONS } from "@/lib/locations";
 import { LOCAL_PHOTOS } from "@/lib/photos";
 import { SITE_URL } from "@/lib/site";
 import { GORILLA_WEDDING_VIDEO } from "@/lib/gorilla-wedding-video";
+import { GORILLA_PHOTOS } from "@/lib/baraat-media";
 
 // Stable release date for static pages prevents false lastmod shifts on every crawler request
 const STATIC_LASTMOD = new Date("2026-11-26T00:00:00.000Z");
 const GALLERY_LASTMOD = new Date("2026-12-05T00:00:00.000Z");
+const HOME_LASTMOD = new Date("2026-12-06T00:00:00.000Z");
 
 // Next.js's built-in sitemap serializer interpolates values directly into XML without escaping.
 const escapeXml = (value: string) =>
@@ -20,6 +22,7 @@ const escapeXml = (value: string) =>
     .replace(/'/g, "&apos;");
 
 const HOME_IMAGES = [
+  `${SITE_URL}${GORILLA_PHOTOS[0].src}`,
   `${SITE_URL}/images/vintage-car/red-vintage-car-groom.jpg`,
   `${SITE_URL}/images/shiv-band-luxury-royal-brass-band.jpg`,
   `${SITE_URL}/images/royal-wedding-ghodi-shringar.jpg`,
@@ -44,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      ...page("/", 1, "weekly", GALLERY_LASTMOD),
+      ...page("/", 1, "weekly", HOME_LASTMOD),
       images: HOME_IMAGES.map(escapeXml),
     },
     page("/services", 0.9, "monthly", GALLERY_LASTMOD),
