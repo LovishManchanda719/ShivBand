@@ -114,7 +114,7 @@ export default async function HomePage() {
                   alt={GORILLA_PHOTOS[0].alt}
                   fill
                   sizes="(min-width: 640px) 250px, 90vw"
-                  className="object-cover object-[center_65%]"
+                  className="object-cover object-[center_40%]"
                 />
                 <span className="absolute bottom-2 left-2 rounded bg-ink/85 px-2 py-1 text-[11px] text-ivory">AI-restored still</span>
               </div>
