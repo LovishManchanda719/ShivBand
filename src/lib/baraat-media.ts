@@ -21,7 +21,7 @@ export const BARAAT_PHOTOS = {
   goldenMomentsFloralEntrance: { src: "/images/baraat/golden-moments-floral-entrance.webp", alt: "Floral entrance below the illuminated Golden Moments venue sign" },
   goldenMomentsBaraatVenueExterior: { src: "/images/baraat/golden-moments-baraat-venue-exterior.webp", alt: "Wide view of the lit Golden Moments wedding venue" },
   weddingGuestByBaggiAndChhatriLight: { src: "/images/baraat/wedding-guest-by-baggi-and-chhatri-light.webp", alt: "Manish Kumar, owner of Shiv Band & Light House, beside the flower baggi under a red and gold chhatri light" },
-  baraatGuestAndShivBandBanner: { src: "/images/baraat/baraat-guest-and-shiv-band-banner.webp", alt: "Guest in front of the Shiv Band banner and hanging venue lights" },
+  baraatGuestAndShivBandBanner: { src: "/images/baraat/baraat-guest-and-shiv-band-banner.webp", alt: "Manish Kumar, owner of Shiv Band & Light House, in front of the Shiv Band banner and hanging venue lights" },
 };
 
 export const BARAAT_VIDEOS = {
