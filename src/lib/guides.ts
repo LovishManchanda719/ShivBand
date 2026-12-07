@@ -5,6 +5,7 @@ export interface GuideSection {
   heading: string;
   paragraphs?: string[];
   list?: string[];
+  resourceLink?: { href: string; label: string };
 }
 
 export interface Guide {
@@ -28,7 +29,7 @@ export const GUIDES: Guide[] = [
     description:
       "A practical checklist for planning a baraat in Delhi — what to book, when to book it, how to plan the route and timing, and the questions to settle with your band.",
     published: "2026-10-11",
-    updated: "2026-10-11",
+    updated: "2026-12-07",
     readMinutes: 6,
     image: { src: "/images/groom-ghodi-chhatri-lights.jpg", alt: "Groom on a decorated ghodi with chhatri lights during a Delhi baraat" },
     intro:
@@ -46,7 +47,12 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Before calling any band, know three things: the wedding date, where the baraat will start (home, a nearby gurudwara or temple, or a point close to the venue) and the venue address. These decide the route length, how big a band you need and how much lighting is required.",
           "If the baraat starts close to the venue, a shorter route with a compact band works well. A longer route through a colony usually needs a bigger band and more lights so the procession does not feel thin.",
+          "Put the baraat meeting time and a Google Maps pin for the starting point on the invitation. If the wedding venue is somewhere else, add a separate pin for the venue so guests know where to meet first.",
         ],
+        resourceLink: {
+          href: "https://inviteeq.com/wedding-invitations",
+          label: "See Inviteeq’s digital wedding invitations",
+        },
       },
       {
         heading: "2. Choose what the groom will ride",

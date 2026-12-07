@@ -141,6 +141,11 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                   {p}
                 </p>
               ))}
+              {sec.resourceLink && (
+                <a href={sec.resourceLink.href} className="link-underline mt-4 text-maroon">
+                  {sec.resourceLink.label}
+                </a>
+              )}
               {sec.list && (
                 <ul className="mt-5 space-y-3">
                   {sec.list.map((li) => (

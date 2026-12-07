@@ -55,7 +55,7 @@ export interface Service {
 export const SERVICES: Service[] = [
   {
     slug: "wedding-band",
-    updated: "2026-12-05",
+    updated: "2026-12-07",
     icon: "music",
     name: "Wedding Band",
     relatedServices: ["dhol-wale", "dj-on-wheels", "gorilla-mascot"],
@@ -102,7 +102,7 @@ export const SERVICES: Service[] = [
     includes: [
       "Live brass band in matching ceremonial uniform and safa",
       "Trumpet, clarinet, side drums and bass drum",
-      "Bollywood, Punjabi and traditional baraat songs on request",
+      "Live brass band playing Bollywood baraat songs, Punjabi favourites and traditional wedding tunes",
       "Band sizes from small groups up to a 21 to 51-piece royal band",
       "Band leader who coordinates timing with your family",
       "Can be combined with ghodi, baggi, dhol and lights",
@@ -264,7 +264,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "flower-baggi-rath",
-    updated: "2026-12-06",
+    updated: "2026-12-07",
     icon: "flower",
     name: "Baggi & Rath",
     relatedServices: ["wedding-band", "wedding-lights", "chhat-wali-baggi"],
@@ -294,7 +294,7 @@ export const SERVICES: Service[] = [
     ],
     intro: [
       "For families who want something grander than the ghodi, the baggi (wedding buggy) is the showpiece of the baraat. We decorate our horse-drawn baggis with fresh flowers and lights, and also provide larger rath-style chariots for a royal entry.",
-      "The baggi works beautifully for the groom's baraat, the bride's entry, or the couple's vidaai. Tell us your colour theme and we will plan the flower decoration around it.",
+      "Our themed wedding chariots include flower baggis and raths decorated to match your wedding colours. Share your theme when booking a baraat, bridal entry or vidaai so we can plan the floral decoration.",
     ],
     includes: [
       "Horse-drawn baggi decorated with flowers and lights",
@@ -542,6 +542,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "shehnai-wedding",
+    updated: "2026-12-07",
     icon: "shehnai",
     name: "Shehnai",
     hindi: "शादी के लिए शहनाई वादन",
@@ -549,7 +550,7 @@ export const SERVICES: Service[] = [
     tagline: "Live shehnai for the pheras, milni and the moments that need tradition.",
     metaTitle: "Shehnai Players for Wedding in Delhi",
     metaDescription:
-      "Book live shehnai players for your wedding, pheras, milni or griha pravesh from Shiv Band & Light House, Krishna Nagar, Delhi. Call 98186 26259.",
+      "Book live shehnai and nagada for weddings, pheras, milni and ceremonial entries with Shiv Band & Light House in Delhi NCR. Call 98186 26259.",
     keywords: [
       "shehnai for wedding",
       "shehnai wala near me",
@@ -560,10 +561,11 @@ export const SERVICES: Service[] = [
     ],
     intro: [
       "The shehnai is the sound of an Indian wedding. Its sweet, auspicious notes set the mood for the most sacred moments — the milni, the pheras, the vidaai — in a way recorded music never can.",
-      "We provide live shehnai players for weddings and family functions, either on their own or alongside the band and dhol during the baraat.",
+      "We provide live shehnai players for weddings and family functions. You can ask for nagada (नगाड़ा), a traditional drum, to accompany the shehnai. We can also coordinate the musicians with the brass band and dhol during the baraat.",
     ],
     includes: [
       "Live shehnai players",
+      "Nagada accompaniment available on request",
       "Traditional and devotional tunes for the rituals",
       "For milni, pheras, vidaai, griha pravesh and religious functions",
       "Can be combined with the band and dhol",
